@@ -1,0 +1,91 @@
+<div>
+    {{#if visible}}
+    <div class="dhres-orb{{#if expanded}} is-expanded{{/if}}{{#if exhausted}} is-exhausted{{/if}}{{#unless resource}} is-empty{{/unless}}{{#if long}} is-long{{/if}}" style="--dhres-color: {{element.color}};{{#if runeColor}} --dhres-rune: {{runeColor}};{{/if}}">
+        <svg class="dhres-orb-art" viewBox="-112 -112 224 224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            {{!-- Кольцо Магического Фона: у тех, кто «видит весь Фон». Заполняется по часовой стрелке, зарубки на отметках уведомлений. --}}
+            {{#if backgroundRing}}
+            <g class="dhres-orb-bg">
+                <circle class="dhres-orb-bg-track" r="{{backgroundRing.radius}}"/>
+                {{#if backgroundRing.fill}}<path class="dhres-orb-bg-fill" d="{{backgroundRing.fill}}"/>{{/if}}
+                {{#each backgroundRing.marks}}<path class="dhres-orb-bg-mark{{#if reached}} is-reached{{/if}}" d="{{d}}"/>{{/each}}
+                <circle class="dhres-orb-grip dhres-orb-bg-hit" r="{{backgroundRing.radius}}" data-tooltip="{{backgroundRing.tooltip}}" data-tooltip-direction="UP"/>
+            </g>
+            {{/if}}
+
+            {{!-- Кольца Фокуса и Сосуда: видны после Ctrl+ЛКМ. --}}
+            {{#each rings}}
+            <g class="dhres-orb-ring dhres-orb-ring-{{kind}}">
+                <circle class="dhres-orb-track" r="{{radius}}"/>
+                <circle class="dhres-orb-ring-line" r="{{guideOuter}}"/>
+                <circle class="dhres-orb-ring-line" r="{{guideInner}}"/>
+                {{#each segments}}<path class="dhres-orb-seg is-{{state}}" d="{{d}}"/>{{/each}}
+                <circle class="dhres-orb-grip" r="{{radius}}" data-tooltip="{{tooltip}}" data-tooltip-direction="UP"/>
+            </g>
+            {{/each}}
+
+            {{!-- Основной круг. --}}
+            <g class="dhres-orb-base">
+                <circle class="dhres-orb-plate" r="56"/>
+                <g class="dhres-orb-spin" style="animation-delay: -{{phase.slow}}s;">
+                    <circle class="dhres-orb-line is-strong" r="55"/>
+                    <circle class="dhres-orb-line is-faint" r="52.5"/>
+                    {{#each art.outerRunes}}<path class="dhres-orb-rune" d="{{d}}" transform="{{transform}}"/>{{/each}}
+                    <circle class="dhres-orb-line is-faint" r="45.5"/>
+                    <circle class="dhres-orb-ticks" r="44"/>
+                    <circle class="dhres-orb-line" r="42.5"/>
+                </g>
+                <g class="dhres-orb-spin is-reverse" style="animation-delay: -{{phase.reverse}}s;">
+                    <circle class="dhres-orb-line is-faint" r="40"/>
+                    {{#each art.triangles}}<polygon class="dhres-orb-line is-faint" points="{{this}}"/>{{/each}}
+                    {{#each art.nodes}}<circle class="dhres-orb-node" cx="{{cx}}" cy="{{cy}}" r="1.7"/>{{/each}}
+                    {{#each art.innerRunes}}<path class="dhres-orb-rune is-small" d="{{d}}" transform="{{transform}}"/>{{/each}}
+                </g>
+            </g>
+            <circle class="dhres-orb-grip" r="49.5" data-tooltip="{{localize 'DHRES.Widget.drag'}}" data-tooltip-direction="UP"/>
+        </svg>
+
+        <div class="dhres-orb-core" data-tooltip="{{tooltip}}" data-tooltip-direction="UP">
+            {{#if element.src}}<img class="dhres-orb-icon" src="{{element.src}}" alt="">{{/if}}
+            <strong class="dhres-orb-value">{{resource}}</strong>
+        </div>
+
+        {{#each rings}}
+        <span class="dhres-orb-badge dhres-orb-badge-{{kind}}{{#if over}} is-over{{/if}}" style="--dhres-badge-y: {{badgeY}}px;">{{badge}}</span>
+        {{/each}}
+
+        {{#if take}}
+        <div class="dhres-orb-take">
+            <button type="button" data-take="minus" aria-label="−">−</button>
+            <strong class="dhres-orb-take-value">{{take.amount}}</strong>
+            <button type="button" data-take="plus" aria-label="+">+</button>
+            <button type="button" class="dhres-orb-take-go" data-take="go">{{take.label}}</button>
+            {{#if take.stress}}<span class="dhres-orb-take-stress">{{take.stress}}</span>{{/if}}
+        </div>
+        {{/if}}
+
+        {{#if boost}}
+        <div class="dhres-orb-boosts">
+            <button type="button" class="dhres-orb-boost" data-boost="use" data-tooltip="{{boost.tooltip}}" data-tooltip-direction="UP">{{boost.label}}</button>
+            {{#if canRebase}}<button type="button" class="dhres-orb-boost" data-boost="rebase" data-tooltip="{{localize 'DHRES.Boost.rebase'}}" data-tooltip-direction="UP"><i class="fa-solid fa-rotate"></i></button>{{/if}}
+        </div>
+        {{/if}}
+
+        {{#if showAll}}
+        <div class="dhres-widget-all">
+            <div class="dhres-widget-line">
+                <span>{{localize "DHRES.Widget.instability"}}</span>
+                <strong>{{instability}}</strong>
+            </div>
+            {{#each elements}}
+            <div class="dhres-widget-line{{#if own}} is-own{{/if}}">
+                <span class="dhres-cell-name"><span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span> {{name}}</span>
+                <strong>{{resource}}</strong>
+            </div>
+            {{else}}
+            <div class="dhres-widget-line dhres-widget-none">{{localize "DHRES.Widget.noneOnScene"}}</div>
+            {{/each}}
+        </div>
+        {{/if}}
+    </div>
+    {{/if}}
+</div>

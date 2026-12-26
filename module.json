@@ -1,0 +1,40 @@
+{
+  "id": "dh-resource-system",
+  "title": "Каркас Атрии - Ресурс (Atria Campaign Frame - Resource System)",
+  "description": "Ресурс по элементам, Сосуд, Фокус, Магический Фон и Нестабильность для авторской магической системы Daggerheart. Панель GM открывается из настроек модуля или макросом, у GM виджет-панель поверх сцены (Фон, Нестабильность, Ресурс Элементов, бросок таблицы Аномалий по текущему уровню), у игроков виджет Ресурса, вкладка «Ресурс» есть в листе системы и в Daggerheart Sleek UI, уведомления о Фоне по центру экрана, помеха на Броски Заклинаний при нуле Ресурса Элемента, переменная формул @dhres (карты домена и Ресурс сцены), Ресурс Огня из стаков Горения.",
+  "version": "0.21.0",
+  "compatibility": {
+    "minimum": "14.364",
+    "verified": "14.370"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "relationships": {
+    "systems": [
+      {
+        "id": "daggerheart",
+        "type": "system",
+        "compatibility": {
+          "minimum": "2.13.0"
+        }
+      }
+    ]
+  },
+  "styles": [
+    "styles/panel.css"
+  ]
+}

@@ -1,0 +1,549 @@
+{
+    "DHRES": {
+        "Title": "Atria Campaign Frame - Resource System",
+        "Notify": {
+            "wrongSystem": "The Atria Campaign Frame - Resource System module is designed for the Daggerheart system.",
+            "gmOnly": "Only the GM can do this.",
+            "noGM": "There is no active GM: nobody can carry out the action."
+        },
+        "Elements": {
+            "fire": {
+                "description": "Fire cannot stand still. It lives while there is something to burn and answers those unafraid to move with it: it warms, cleanses and devours with equal appetite.",
+                "sources": "From sources of flame",
+                "mechanic": "You gain Resource from sources of fire on the scene.\nFor every 5 Resource you gain +1 to Magic Damage.\nIf there are burning targets - 3.\nEvery 10 stacks of Burning on the scene in total (on any targets) give +5 Fire Resource."
+            },
+            "water": {
+                "description": "Water remembers the shape of everything it has touched and clings to none of them. It yields, flows around and waits, and then turns up where nothing can stop it.",
+                "sources": "Bodies of water, rain, stored water",
+                "mechanic": "You gain Resource from sources of water on the scene.\nFor every 5 Resource you gain +1 Focus."
+            },
+            "ice": {
+                "description": "Ice is water that has made up its mind. It does not hurry: it binds, preserves and breaks with quiet precision, and its generosity is never predictable.",
+                "mechanic": "Your base Resource equals a roll of the Ice Die.\nYou can mark a Stress to roll another Ice Die and add it to the Resource."
+            },
+            "air": {
+                "description": "Air is everywhere, which makes it easy to overlook. It carries voice, scent and storm: a little comes free with every breath, but anything greater must first be built up.",
+                "mechanic": "You always have 2 Resource per Activation.\nIf you need more, start a Countdown (+1 for each Resource needed beyond the initial 2) that advances every Activation."
+            },
+            "earth": {
+                "description": "Earth holds everyone and is in no hurry to answer anyone. Its strength is support: the stone underfoot, old foundations, a patience that outlasts any storm.",
+                "mechanic": "Your base Resource equals the Environment's Tier.\nSpend a Hope to increase the Resource by 1 for each active Foundation (once per card per Scene)."
+            },
+            "life": {
+                "description": "Life is stubborn: it breaks through stone and reaches for any warmth. Wherever things breathe, grow and fight for another day, there is something to draw on.",
+                "sources": "People, animals, plants",
+                "mechanic": "You gain Resource from living creatures on the scene.\nWhen someone within Medium range marks Severe damage to Hit Points, spend a Hope to increase the Resource by their Tier."
+            },
+            "death": {
+                "description": "Death takes nothing before its time; it receives. The silence after the last breath is not empty: those who know how to listen find in it the strength of the departed.",
+                "sources": "Remains, corpses, graves",
+                "mechanic": "You gain Resource from dead creatures on the scene.\nWhen someone on the scene dies, spend a Hope to add their Tier to the Resource."
+            },
+            "flesh": {
+                "description": "Flesh can be studied, stitched and remade. To one who knows it, it is neither mystery nor relic but living material that obeys attentive hands.",
+                "sources": "Meat, carcasses, living and dead tissue",
+                "mechanic": "You gain Resource from biomass on the scene.\nMark a Hit Point to increase the Resource by 1 for each Flesh domain card in your loadout."
+            },
+            "blood": {
+                "description": "Blood is a price paid with oneself. It holds memory, kinship and pain, and the more of it is spilled, the louder it speaks.",
+                "mechanic": "By default your Resource equals your maximum Hit Points.\nMark a Hit Point to add your number of marked Hit Points to the Resource."
+            },
+            "spirit": {
+                "description": "The spirit is unseen, yet it is what keeps the body standing. Will, feeling and doubt leave traces in the world, and the sensitive can draw even from another's breaking.",
+                "mechanic": "Your base Resource equals your maximum Stress.\nWhen someone within Medium range marks Severe damage to Stress, spend a Hope to increase the Resource by their Tier."
+            },
+            "light": {
+                "description": "Light does not argue with darkness; it simply kindles. Hope feeds it, and the worse things grow, the brighter those who have not let go of it can blaze.",
+                "mechanic": "Your base Resource equals the Hope you have when the Scene starts.\nWhen the GM gains or uses Fear, you can add your current Hope to the Resource (a number of times per Scene up to your Proficiency)."
+            },
+            "darkness": {
+                "description": "Darkness shows nothing and forgets nothing. It keeps what has been lived through and thickens around fear, opening to those who can look without turning away.",
+                "mechanic": "Your base Resource equals the modifier of your highest Experience.\nWhen the GM has more Fear than your Level, you can spend a Hope to gain 1 Resource."
+            },
+            "space": {
+                "description": "There is always a door between here and there, even when unseen. Every step stretches space, and a traveller who never stands still learns to fold it to their own measure.",
+                "mechanic": "By default you have 1 Resource.\nEach time you move farther than Medium range, the Resource increases by 1."
+            },
+            "time": {
+                "description": "Time piles up unnoticed: in every action, every tick of a countdown, every long labor. Whoever can count it may one day spend all they have saved at once.",
+                "mechanic": "By default you have 1 Resource.\nEach of your Activations, each Countdown advance and each completed downtime move increases the Resource by 1."
+            },
+            "cosmos": {
+                "description": "The stars give no orders, but the lot is already cast. Fate is generous and mocking: it gives much and at once decides whether that will be a boon or a burden.",
+                "mechanic": "Your Resource equals your Level + the Fate Die.\nIf the Fate Die result is odd, subtract it from your Spellcast Rolls; if even, add it."
+            }
+        },
+        "Presets": {
+            "thin": "Thin Background",
+            "normal": "Normal Background",
+            "rich": "Rich Background",
+            "superrich": "Overflowing Background"
+        },
+        "Settings": {
+            "extraRollMode": {
+                "name": "Extra Anomaly rolls above level 3",
+                "hint": "How many times the level 3 Anomaly table is rolled when Instability is above 3.",
+                "perLevel": "Each level above 3 adds a roll (4 → 2 rolls, 5 → 3)",
+                "single": "Always 2 rolls"
+            },
+            "panel": {
+                "name": "Resource panel",
+                "label": "Open panel",
+                "hint": "GM window: Magic Background, Element Resource on the scene and characters (spending and returning Resource). The other sections open with their own buttons."
+            },
+            "elements": {
+                "name": "Available elements",
+                "label": "Choose elements",
+                "hint": "Elements come from the Daggerheart system's card domains: name, icon and color are taken from the domain. Tick the domains that work as elements."
+            },
+            "elementsData": {
+                "name": "Element data",
+                "label": "Open element data",
+                "hint": "Neutral Scene, Element description, Common Sources and Unique Mechanic of each Element."
+            },
+            "tables": {
+                "name": "Anomaly tables",
+                "label": "Choose tables",
+                "hint": "Which world table is rolled at each Instability level 0–3."
+            },
+            "noticeSettings": {
+                "name": "Background notices",
+                "label": "Set up notices",
+                "hint": "Messages in the middle of the screen when the Magic Background reaches a mark or raises Instability: on or off, mark, who sees it, text."
+            },
+            "widget": {
+                "name": "Resource widget",
+                "hint": "A round button shaped as a magic circle with your character's Element Resource. Left click spends Resource, right click returns it to the scene, Shift+right click also returns Focus, Ctrl+left click shows the Focus and Vessel rings, middle click shows the Element description. Drag it by the outer rune ring. Shown for the selected token or your assigned character."
+            },
+            "promptOnActivate": {
+                "name": "Offer to set up Resource when a scene starts",
+                "hint": "When you activate a scene in Foundry, the \"Scene Resource\" window opens: how much Resource of each Element the scene will have. The \"New Scene\" button in the panel opens it in any case."
+            },
+            "burningNames": {
+                "name": "Burning names",
+                "hint": "How to find the Burning condition on tokens: its name, status id or Convenient Effects id (like ce-…), comma-separated, case-insensitive. The Foundry id of the effect itself (16 letters and digits) will not work: every applied effect has its own. Every 10 stacks of this condition on the scene in total give +5 Fire Resource. If nothing happens, look at the \"Resource automation\" line in the GM panel: it shows which effects are on the tokens."
+            },
+            "burningElement": {
+                "name": "Element for Burning",
+                "hint": "The domain id of the Element that receives Resource from Burning. Empty: find automatically (the Element with id fire or the only Element named \"Огонь\" or \"Fire\"). Needed if your Fire domain has a different id."
+            },
+            "spellDisadvantage": {
+                "name": "Disadvantage on spells without Resource",
+                "hint": "When the Resource of the character's Element is gone from the scene (0), their Spellcast Rolls are made with disadvantage. It is applied when a player clicks a card or ability that gives a spellcast roll, before the roll window opens, and a notice appears in the middle of the screen. Advantage and disadvantage cancel each other out."
+            },
+            "gmWidget": {
+                "name": "GM widget panel",
+                "hint": "A floating panel over the scene: Magic Background, Instability, Element Resource on the scene and a button that rolls the Anomaly table of the current Instability level. Drag it by the header, collapse it. Shown to the GM only (a per-user setting)."
+            },
+            "iceDie": {
+                "name": "Ice Die",
+                "hint": "Dice for Tiers 1–4, comma separated."
+            },
+            "fateDie": {
+                "name": "Fate Die",
+                "hint": "Dice for Tiers 1–4, comma separated."
+            },
+            "airCountdown": {
+                "name": "Air accumulation Countdown",
+                "hint": "What advances the Countdown."
+            },
+            "overloadStress": {
+                "name": "Stress for Vessel overload",
+                "hint": "When a creature receives the spotlight in the combat tracker and its effects exceed the Vessel, a window to mark Stress opens."
+            }
+        },
+        "Panel": {
+            "title": "Atria Campaign Frame - Resource System",
+            "noScene": "There is no active scene.",
+            "scene": "Scene",
+            "background": "Magic Background",
+            "cap": "Background cap",
+            "customCap": "Custom value",
+            "instability": "Instability",
+            "rollTable": "Roll Anomaly table of level",
+            "resources": "Element Resource on the scene",
+            "newScene": "New Scene",
+            "newSceneConfirm": "Reset the selected parts for a new Scene?",
+            "resetBackground": "Background",
+            "resetInstability": "Instability",
+            "resetResources": "Resource",
+            "characters": "Characters",
+            "noCharacters": "There are no characters in this world.",
+            "noElement": "No element",
+            "sceneResource": "Scene Resource",
+            "vessel": "Vessel",
+            "used": "Focus spent",
+            "vesselOverride": "Vessel (manual)",
+            "auto": "auto",
+            "spend": "Spend Resource",
+            "giveBack": "Return to scene",
+            "tables": "Anomaly tables",
+            "tablesHint": "Pick world tables for the Instability levels. Only the GM rolls the level 0 table, manually.",
+            "level": "Level",
+            "noTable": "No table selected",
+            "elements": "Elements",
+            "elementStart": "Neutral Scene",
+            "elementMechanic": "Unique Mechanic",
+            "resetElements": "Reset element data",
+            "resetElementsConfirm": "Reset the Neutral Scene values, descriptions, sources, mechanics and Resource presets of all elements? The choice of available elements will not change.",
+            "noElements": "No elements available. Tick domains with the \"Available elements…\" button in the Elements section or in the module settings.",
+            "pickElements": "Available elements…",
+            "elementsHint": "Name, icon and color come from the domain. Here you set the Neutral Scene value, the description, the sources, the unique mechanic and the Resource presets.",
+            "vesselHint": "Taken by effects / Vessel rating (with effect modifiers). Spending Resource does not change the Vessel. If there are more effects than the Vessel can bear, marking Stress is required to take an Action.",
+            "power": "Focus",
+            "powerHint": "How much Resource can still be spent this Scene / maximum. Equals the Vessel rating plus effect modifiers by default.",
+            "powerOverride": "Focus (manual)",
+            "seesAll": "Sees the whole Background",
+            "byEffect": "from an effect",
+            "resetPower": "Focus spent",
+            "giveBackPower": "Return to scene and Focus",
+            "elementStartHint": "How much Resource of this Element is on the scene by default. It starts from this value on a New Scene.",
+            "elementDescription": "Element description",
+            "elementDescriptionHint": "A flavorful explanation of what this Element is",
+            "elementSources": "Common Sources",
+            "elementSourcesHint": "What the Resource can come from",
+            "elementMechanicHint": "Special rules of this Element's Resource: what affects it",
+            "notices": "Notices",
+            "noticesHint": "Short messages in the middle of the screen when the Magic Background reaches a mark or raises Instability. The text can use {percent}, {value}, {cap} and {level}. An empty field restores the default text (shown faded). Players do not see the Background numbers by default, so better avoid them in notices for everyone.",
+            "noticeDuration": "Seconds on screen",
+            "noticeThreshold": "Mark",
+            "noticeAudience": "Shown to",
+            "noticePreview": "Show",
+            "noticesReset": "Reset notices",
+            "noticesResetConfirm": "Return all notices to their default settings and texts?",
+            "vesselModifierHint": "Vessel rating modifier from effects",
+            "settingsLinks": "Settings:",
+            "presetsTitle": "Resource presets",
+            "presetsHint": "For the \"Scene Resource\" window. \"Neutral Scene\" (the field above) is always there. \"Set\" replaces it with the preset value (for example \"Desert\": 0), \"Add\" adds to the Resource (for example \"Near a body of water\": +5); several bonuses can be switched on.",
+            "presetNew": "New preset",
+            "presetNamePlaceholder": "Name, for example \"Near a body of water\"",
+            "presetModeSet": "Set",
+            "presetModeAdd": "Add",
+            "presetModeHint": "Set: the Resource equals the value instead of Neutral Scene. Add: the value is added to the Resource.",
+            "presetAdd": "Add preset",
+            "presetRemove": "Delete preset",
+            "setupResource": "Set up scene Resource…",
+            "adversaries": "Adversaries on the scene",
+            "adversariesHint": "An adversary's Element counts in the \"Scene Resource\" window. It is stored on the source actor, so it is shared by all of its tokens.",
+            "noAdversaries": "There are no adversary tokens on the scene.",
+            "autoSource": "Resource automation: {source}, {stacks} stacks on the scene (every {per} give {element} +{step}). Due now: +{total}.",
+            "autoNoElement": "Resource automation: {source}. No Element found to receive the Resource. Enable the Fire domain in \"Available elements\" or enter its id in the \"Element for Burning\" setting (automatically it looks for the id \"{id}\" or the only Element named \"Огонь\"/\"Fire\").",
+            "autoNoMatch": "Resource automation: {source}. No matching effects on the scene tokens. Searching by names: {names}. On the tokens now: {seen}.",
+            "autoNoEffects": "no effects",
+            "personalTitle": "Personal Resource",
+            "personalHint": "For these Elements every caster has their own value. Until it is set, it equals the Neutral Scene of the Element."
+        },
+        "Windows": {
+            "elements": "Element data",
+            "tables": "Anomaly tables",
+            "notices": "Background notices",
+            "sceneSetup": "Scene Resource"
+        },
+        "Fail": {
+            "noScene": "There is no active scene.",
+            "noElement": "{name} has no Element set.",
+            "unknownElement": "{name}'s Element is not in the element list.",
+            "noResource": "There is no Resource of this element on the scene: the ability cannot be used.",
+            "stateChanged": "The scene changed while you were confirming. Please try again.",
+            "forbidden": "You are not allowed to act for {name}.",
+            "noResponse": "The GM did not respond. Check that the GM has this world open with the page refreshed, and that the Foundry server was restarted after installing the module (the module socket is declared in module.json).",
+            "gmError": "The GM could not carry out the action. See the GM browser console for details.",
+            "notEnough": "There is not that much Resource on the scene."
+        },
+        "Anomaly": {
+            "noTable": "No Anomaly table is selected for level {level}.",
+            "missing": "The level {level} Anomaly table was not found."
+        },
+        "Chat": {
+            "instability": "The Magic Background has reached its limit. Instability: {level}."
+        },
+        "Notices": {
+            "backgroundMid": {
+                "label": "Background reached the first mark",
+                "text": "Magic is thickening"
+            },
+            "backgroundHigh": {
+                "label": "Background reached the second mark",
+                "text": "The Magic Background is on the verge of breaking"
+            },
+            "instability": {
+                "label": "Background raised Instability",
+                "text": "The Magic Background has broken: Instability rises"
+            },
+            "audience": {
+                "all": "Everyone",
+                "seers": "GM and those who see the whole Background",
+                "gm": "GM only"
+            }
+        },
+        "Stress": {
+            "title": "Mark Stress",
+            "intro": "{name}'s Focus is used up. To spend the Resource, mark Stress: {cost}.",
+            "current": "Stress: {value} / {max}, will become {next} / {max}.",
+            "overflow": "Stress will exceed its maximum: 1 HP will be marked by the system rules.",
+            "mark": "Mark Stress and spend the Resource",
+            "cancel": "Cancel"
+        },
+        "Picker": {
+            "title": "Available elements",
+            "hint": "Tick the domains that will be Elements. Name, icon and color come from the domain; custom domains are created in the Daggerheart system settings (Homebrew).",
+            "empty": "There are no domains in this world.",
+            "save": "Save"
+        },
+        "Effects": {
+            "group": "Atria Campaign Frame - Resource System",
+            "vesselLoad": {
+                "label": "Vessel: places taken",
+                "hint": "A positive magical effect takes places in the Vessel. Change type \"Add\", the value is how many places. If the effect has stacks, the value is multiplied by their number."
+            },
+            "powerBonus": {
+                "label": "Focus: modifier",
+                "hint": "Added to Focus while the effect is active. Change type \"Add\", the value can be negative."
+            },
+            "seesBackground": {
+                "label": "Player sees the whole Background",
+                "hint": "Change type \"Add\", a value above 0: the widget shows the Background, Instability and the Resource of all Elements."
+            },
+            "vesselBonus": {
+                "label": "Vessel: rating modifier",
+                "hint": "Raises or lowers the Vessel rating while the effect is active. Change type \"Add\", the value can be negative. Focus equals the Vessel by default, so it changes too."
+            },
+            "spendGrowth": {
+                "label": "Resource growth on spending",
+                "hint": "Every time the character spends Resource, the scene Resource of their Element grows by this number (after the spend). Change type \"Add\". Set the condition (\"only at Resource 10 or more\") with the effect condition \"Data compare\": key dhres.resource, \"greater or equal\", value 10. The Background grows from spending only, not from the growth."
+            },
+            "rollResource": {
+                "label": "Formula: scene Resource of the character Element",
+                "hint": "How much Resource the character Element has on the scene now. For an Element by id: @dhres.resources.fire. In effects with a roll condition it is calculated at the moment of the roll."
+            },
+            "rollCards": {
+                "label": "Formula: Domain Investment",
+                "hint": "Investment: how many cards of this domain the character has (loadout and vault). Loadout only: @dhres.loadout.<domain>."
+            },
+            "foundation": {
+                "label": "Foundation",
+                "hint": "Add, value 1. Works while the card is in the vault."
+            },
+            "foundationAlways": {
+                "label": "Foundation (always)",
+                "hint": "Add, value 1. Works in vault and loadout."
+            }
+        },
+        "Widget": {
+            "hint": "Left click: spend Resource. Right click: return to the scene. Shift+right click: return to the scene and Focus. Ctrl+left click: show or hide the Focus and Vessel rings. Middle click: Element description.",
+            "powerShort": "Focus",
+            "vesselShort": "Vessel",
+            "powerRing": "Focus: {free} of {max} left.",
+            "vesselRing": "Vessel: effects take {load} of {max}.",
+            "vesselOverflow": "Overload +{over}: marking Stress is required to take an Action.",
+            "backgroundRing": "Magic Background: {value} of {cap}. Instability: {level}.",
+            "power": "Focus",
+            "powerHint": "How much Resource can still be spent without Stress / maximum.",
+            "background": "Background",
+            "instability": "Instability",
+            "drag": "Drag by the rune ring. Double click: back to the center of the screen.",
+            "noneOnScene": "There is no Resource on the scene",
+            "noDescription": "This Element has no description yet.",
+            "take": "Take {amount}",
+            "takeStress": "Stress +{stress}"
+        },
+        "Tab": {
+            "mechanics": "Resource"
+        },
+        "Mechanics": {
+            "noElement": "This character has no Element. The GM picks it in the Resource panel.",
+            "empty": "Nothing has been written for this Element yet.",
+            "gmHint": "Set the text in the Resource panel, the Elements section.",
+            "description": "Element description",
+            "sources": "Common Sources",
+            "mechanic": "Unique Mechanic",
+            "neutral": "Neutral Scene",
+            "neutralHint": "How much Resource of this Element is on the scene by default.",
+            "vessel": "Vessel",
+            "power": "Focus",
+            "overflow": "overload",
+            "invest": "Domain Investment",
+            "investHint": "How many cards of the domain the character has (loadout and vault)."
+        },
+        "EffectSheet": {
+            "vesselLoad": "Takes a place in the Vessel (+1)",
+            "vesselLoadHint": "Adds the change flags.dh-resource-system.vesselLoad to the effect, type \"Add\", value 1. If the effect has stacks, the value is multiplied by their number. You can change the number in the changes list: the checkbox stays on. Unticking removes this change."
+        },
+        "SceneSetup": {
+            "hint": "How much Resource of each Element this Scene will have. Shown are the Elements of the players and adversaries whose tokens are on the scene. Pick a base, switch on the bonuses and adjust the total by hand if needed.",
+            "showAll": "Show all Elements",
+            "showAllHint": "Add the Elements nobody on the scene has",
+            "nobody": "nobody on the scene",
+            "current": "Now",
+            "currentHint": "How much Resource of this Element is on the scene right now. \"Apply\" replaces it with the total on the right.",
+            "neutral": "Neutral Scene",
+            "unnamed": "Untitled",
+            "value": "Total",
+            "valueHint": "How much Resource the scene will have: the base plus the switched-on bonuses. You can adjust the number by hand.",
+            "empty": "No players or adversaries with a chosen Element are on the scene. Pick an Element for the adversaries in the Resource panel or press \"Show all Elements\".",
+            "apply": "Apply",
+            "skip": "Skip",
+            "applied": "Resource of the scene \"{scene}\" is set."
+        },
+        "Auto": {
+            "burning": "Burning"
+        },
+        "Disadvantage": {
+            "notice": "{element}: there is no Resource on the scene. The spellcast roll will be made with disadvantage.",
+            "noticeCancels": "{element}: there is no Resource on the scene. Disadvantage cancels advantage: the spellcast roll will be a normal one."
+        },
+        "GmWidget": {
+            "title": "Magic Background",
+            "backgroundHint": "Magic Background: {value} of {cap} ({percent}%). The ticks show the notice marks.",
+            "resources": "Resource on the scene",
+            "usersHint": "On the scene: {users}.",
+            "emptyHint": "There is no Resource of this Element on the scene: its owners make Spellcast Rolls with disadvantage.",
+            "disadvantageTag": "disadv.",
+            "none": "No player or adversary Elements are on the scene. The eye at the top shows all Elements.",
+            "hiddenMore": "Hidden Elements: {count}",
+            "showAll": "Show all Elements",
+            "showUsed": "Only Elements on the scene",
+            "openPanel": "Open the Resource panel",
+            "collapse": "Collapse",
+            "expand": "Expand",
+            "drag": "Drag by the header. Double click: back to the default place.",
+            "roll": "Roll the Anomaly table",
+            "rollInfo": "Instability {level}: level {table} table",
+            "rollInfoMany": "Instability {level}: level {table} table × {rolls}",
+            "rollInfoNoTable": "Instability {level}: no level {table} table selected",
+            "rollHint": "Rolls the Anomaly table of the current Instability level (level 0 too). Tables are chosen in the \"Anomaly tables\" window."
+        },
+        "Boost": {
+            "ice": {
+                "label": "Stress → +die",
+                "hint": "Mark a Stress, roll the Ice Die and add it."
+            },
+            "earth": {
+                "label": "Hope → Foundation",
+                "hint": "Spend a Hope: +1 per active Foundation not yet used this Scene."
+            },
+            "blood": {
+                "label": "HP → Blood",
+                "hint": "Mark a Hit Point and add your marked Hit Points."
+            },
+            "spirit": {
+                "label": "Hope → Spirit",
+                "hint": "Spend a Hope: + Tier of the one who marked Severe Stress damage."
+            },
+            "life": {
+                "label": "Hope → Life",
+                "hint": "Spend a Hope: + Tier of the one who took Severe damage."
+            },
+            "death": {
+                "label": "Hope → Death",
+                "hint": "Spend a Hope: + Tier of the dead."
+            },
+            "flesh": {
+                "label": "HP → Flesh",
+                "hint": "Mark a Hit Point: +1 per Flesh card in loadout."
+            },
+            "light": {
+                "label": "+ Hope",
+                "hint": "The GM gained or used Fear: add your current Hope (up to Proficiency times per Scene)."
+            },
+            "darkness": {
+                "label": "Hope → Darkness",
+                "hint": "Fear above your Level: spend a Hope, +1 Resource."
+            },
+            "space": {
+                "label": "+1 Move",
+                "hint": "Moved farther than Medium range."
+            },
+            "time": {
+                "label": "+1 Time",
+                "hint": "Activation, Countdown advance or downtime move."
+            },
+            "baseRoll": "Base Resource for the Scene",
+            "extraRoll": "Extra Resource",
+            "chat": "{element}: +{gain} Resource.",
+            "rebase": "Recalculate base Resource (GM only)",
+            "ask": {
+                "tier": "Target's Tier",
+                "amount": "Resource to accumulate"
+            },
+            "fail": {
+                "noHope": "No Hope left.",
+                "noHp": "All Hit Points are marked.",
+                "lowFear": "Fear is not above your Level.",
+                "noUses": "No uses left this Scene.",
+                "noGain": "Nothing to add.",
+                "noBoost": "This Element has no extra draw.",
+                "noElement": "No Element chosen.",
+                "forbidden": "No permission for this character.",
+                "busy": "Already accumulating."
+            },
+            "air": {
+                "label": "Accumulate Resource",
+                "hint": "Enter the Resource you need: a Countdown of that length starts."
+            },
+            "countdownName": "{name}: accumulating Resource ({amount})",
+            "countdownDone": "{name} — complete."
+        },
+        "Overload": {
+            "title": "Vessel overload",
+            "text": "{name}: effects take {load} with a Vessel of {max}. Stress damage: {cost}.",
+            "mark": "Mark Stress: {cost}",
+            "skip": "Do not mark"
+        },
+        "CardType": {
+            "practice": "Practice"
+        },
+        "Circles": {
+            "title": "Circles of Power",
+            "open": "Open Circles",
+            "menuHint": "A character's Circle and choices.",
+            "circle": "Circle",
+            "reset": "Undo choice",
+            "confirm": "Take this path? Only the GM can undo it.",
+            "element": "Your elemental domain",
+            "takeElement": "Choose domain",
+            "extraCard": "Extra card",
+            "swapCard": "Swap a starting card for an elemental one (optional)",
+            "replace": "Instead of",
+            "take": "Take",
+            "noCards": "No suitable level 1 cards found.",
+            "addDomain": "Add domain to class",
+            "blockLevel": "{name}: make the Circle 0 choice first.",
+            "maxDomains": "Domain not added: raise the class domain maximum in the system Homebrew settings.",
+            "options": {
+                "domain": {
+                    "name": "Elemental domain",
+                    "hint": "Your class gains an elemental domain and Resource."
+                },
+                "card": {
+                    "name": "Extra card",
+                    "hint": "One more level 1 card from your class domains."
+                },
+                "potential": {
+                    "name": "Realized Potential",
+                    "hint": "A special feature from a list. Granted by hand for now."
+                },
+                "heritage": {
+                    "name": "Know your Heritage",
+                    "hint": "New options for your ancestry. Granted by hand for now."
+                },
+                "vessel": {
+                    "name": "Vessel +1",
+                    "hint": "The Vessel grows by 1, and Focus with it."
+                },
+                "power": {
+                    "name": "Focus +2",
+                    "hint": "Focus grows by 2."
+                },
+                "cards": {
+                    "name": "Cards per level",
+                    "hint": "A card for every past and future level. Granted by hand for now."
+                },
+                "secret": {
+                    "name": "Master's Secret Card",
+                    "hint": "A hidden advancement. Granted by hand for now."
+                }
+            }
+        }
+    }
+}

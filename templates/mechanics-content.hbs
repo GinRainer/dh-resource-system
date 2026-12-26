@@ -1,0 +1,74 @@
+{{!-- Содержимое вкладки «Ресурс»: общее для листа системы и листа Daggerheart Sleek UI. Данные: dhresMechanics. --}}
+<div class="dhres-mechanics">
+    {{#if dhresMechanics.hasElement}}
+    <div class="dhres-card dhres-mechanics-head">
+        <span class="dhres-mechanics-title">
+            <span class="dhres-chip {{#if dhresMechanics.invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{dhresMechanics.color}};">{{#if dhresMechanics.src}}<img class="dhres-domain-icon" src="{{dhresMechanics.src}}" alt="">{{/if}}</span>
+            {{dhresMechanics.name}}
+        </span>
+        <div class="dhres-stats">
+            {{#if dhresMechanics.hasMagic}}
+            <div class="dhres-stat" data-tooltip="{{localize 'DHRES.Panel.vesselHint'}}">
+                <span class="dhres-stat-label">{{localize "DHRES.Mechanics.vessel"}}</span>
+                <strong class="dhres-stat-value">{{dhresMechanics.vessel.load}} / {{dhresMechanics.vessel.max}}</strong>
+                {{#if dhresMechanics.vessel.overflow}}<span class="dhres-warn">{{localize "DHRES.Mechanics.overflow"}} +{{dhresMechanics.vessel.overflow}}</span>{{/if}}
+                {{#if dhresMechanics.vessel.modifier}}<span class="dhres-muted" data-tooltip="{{localize 'DHRES.Panel.vesselModifierHint'}}">({{dhresMechanics.vessel.modifier}})</span>{{/if}}
+            </div>
+            <div class="dhres-stat" data-tooltip="{{localize 'DHRES.Panel.powerHint'}}">
+                <span class="dhres-stat-label">{{localize "DHRES.Mechanics.power"}}</span>
+                <strong class="dhres-stat-value">{{dhresMechanics.power.free}} / {{dhresMechanics.power.max}}</strong>
+                {{#if dhresMechanics.power.modifier}}<span class="dhres-muted">({{dhresMechanics.power.modifier}})</span>{{/if}}
+            </div>
+            {{/if}}
+            <div class="dhres-stat" data-tooltip="{{localize 'DHRES.Mechanics.neutralHint'}}">
+                <span class="dhres-stat-label">{{localize "DHRES.Mechanics.neutral"}}</span>
+                <strong class="dhres-stat-value">{{dhresMechanics.neutral}}</strong>
+            </div>
+        </div>
+    </div>
+
+    {{#if dhresMechanics.hasDescription}}
+    <div class="dhres-card">
+        <h3 class="dhres-card-title">{{localize "DHRES.Mechanics.description"}}</h3>
+        {{#each dhresMechanics.description}}<p class="dhres-mechanic-line dhres-description">{{this}}</p>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#if dhresMechanics.hasSources}}
+    <div class="dhres-card">
+        <h3 class="dhres-card-title">{{localize "DHRES.Mechanics.sources"}}</h3>
+        {{#each dhresMechanics.sources}}<p class="dhres-mechanic-line">{{this}}</p>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#if dhresMechanics.hasMechanic}}
+    <div class="dhres-card">
+        <h3 class="dhres-card-title">{{localize "DHRES.Mechanics.mechanic"}}</h3>
+        {{#each dhresMechanics.mechanic}}<p class="dhres-mechanic-line{{#if title}} is-title{{/if}}">{{text}}</p>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#unless dhresMechanics.hasText}}
+    <div class="dhres-card">
+        <p class="dhres-muted">{{localize "DHRES.Mechanics.empty"}}</p>
+        {{#if dhresMechanics.isGM}}<p class="dhres-muted">{{localize "DHRES.Mechanics.gmHint"}}</p>{{/if}}
+    </div>
+    {{/unless}}
+    {{else}}
+    <p class="dhres-muted">{{localize "DHRES.Mechanics.noElement"}}</p>
+    {{/if}}
+    {{#if dhresMechanics.invest.length}}
+    <div class="dhres-card">
+        <h3 class="dhres-card-title" data-tooltip="{{localize 'DHRES.Mechanics.investHint'}}">{{localize "DHRES.Mechanics.invest"}}</h3>
+        <div class="dhres-invest">
+            {{#each dhresMechanics.invest}}
+            <div class="dhres-invest-item" style="--dhres-color: {{color}};">
+                <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span>
+                <span class="dhres-invest-name">{{label}}</span>
+                <strong class="dhres-invest-value">{{value}}</strong>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+    {{/if}}
+</div>

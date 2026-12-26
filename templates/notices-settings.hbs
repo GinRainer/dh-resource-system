@@ -1,0 +1,25 @@
+<div class="dhres">
+<p class="dhres-muted">{{localize "DHRES.Panel.noticesHint"}}</p>
+<div class="dhres-row">
+    <label>{{localize "DHRES.Panel.noticeDuration"}}
+        <input type="number" min="1" max="60" step="1" value="{{notices.duration}}" data-change="noticeDuration"></label>
+</div>
+{{#each notices.items}}
+<div class="dhres-element">
+    <div class="dhres-row">
+        <label class="dhres-check dhres-grow">
+            <input type="checkbox" data-change="noticeEnabled" data-id="{{id}}" {{#if enabled}}checked{{/if}}> <strong>{{label}}</strong></label>
+        {{#if hasThreshold}}
+        <label class="dhres-check">{{localize "DHRES.Panel.noticeThreshold"}}
+            <input type="number" min="1" max="99" step="1" value="{{threshold}}" data-change="noticeThreshold" data-id="{{id}}"> %</label>
+        {{/if}}
+        <select data-change="noticeAudience" data-id="{{id}}" data-tooltip="{{localize 'DHRES.Panel.noticeAudience'}}">
+            {{#each audiences}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <button type="button" data-action="previewNotice" data-id="{{id}}">{{localize "DHRES.Panel.noticePreview"}}</button>
+    </div>
+    <textarea rows="2" placeholder="{{defaultText}}" data-change="noticeText" data-id="{{id}}">{{text}}</textarea>
+</div>
+{{/each}}
+<button type="button" data-action="resetNotices">{{localize "DHRES.Panel.noticesReset"}}</button>
+</div>

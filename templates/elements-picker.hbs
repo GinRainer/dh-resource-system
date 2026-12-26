@@ -1,0 +1,14 @@
+<div class="dhres dhres-picker-body">
+    <p class="dhres-muted">{{localize "DHRES.Picker.hint"}}</p>
+    {{#each domains}}
+    <label class="dhres-pick">
+        <input type="checkbox" data-domain="{{id}}" {{#if enabled}}checked{{/if}}>
+        <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">
+            {{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}
+        </span>
+        <span class="dhres-grow">{{label}}</span>
+    </label>
+    {{else}}
+    <p class="dhres-muted">{{localize "DHRES.Picker.empty"}}</p>
+    {{/each}}
+</div>

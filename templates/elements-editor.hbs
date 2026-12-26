@@ -1,0 +1,41 @@
+<div class="dhres">
+<p class="dhres-muted">{{localize "DHRES.Panel.elementsHint"}}</p>
+<div class="dhres-row">
+    <button type="button" data-action="pickElements"><i class="fa-solid fa-swatchbook"></i> {{localize "DHRES.Panel.pickElements"}}</button>
+</div>
+{{#each elements}}
+<div class="dhres-element">
+    <div class="dhres-row">
+        <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span>
+        <strong class="dhres-grow">{{name}}</strong>
+        <label data-tooltip="{{localize 'DHRES.Panel.elementStartHint'}}">{{localize "DHRES.Panel.elementStart"}}
+            <input type="number" min="0" step="1" value="{{startValue}}" data-change="elementStart" data-id="{{id}}"></label>
+    </div>
+    <label class="dhres-field">{{localize "DHRES.Panel.elementDescription"}}
+        <textarea rows="3" placeholder="{{localize 'DHRES.Panel.elementDescriptionHint'}}" data-change="elementDescription" data-id="{{id}}">{{description}}</textarea></label>
+    <label class="dhres-field">{{localize "DHRES.Panel.elementSources"}}
+        <textarea rows="2" placeholder="{{localize 'DHRES.Panel.elementSourcesHint'}}" data-change="elementSources" data-id="{{id}}">{{sources}}</textarea></label>
+    <label class="dhres-field">{{localize "DHRES.Panel.elementMechanic"}}
+        <textarea rows="3" placeholder="{{localize 'DHRES.Panel.elementMechanicHint'}}" data-change="elementMechanic" data-id="{{id}}">{{mechanic}}</textarea></label>
+    <div class="dhres-field dhres-presets">
+        <span>{{localize "DHRES.Panel.presetsTitle"}}</span>
+        <p class="dhres-muted">{{localize "DHRES.Panel.presetsHint"}}</p>
+        {{#each presets}}
+        <div class="dhres-row">
+            <input type="text" class="dhres-grow" value="{{name}}" placeholder="{{localize 'DHRES.Panel.presetNamePlaceholder'}}" data-change="presetName" data-id="{{elementId}}" data-preset="{{id}}">
+            <select data-change="presetMode" data-id="{{elementId}}" data-preset="{{id}}" data-tooltip="{{localize 'DHRES.Panel.presetModeHint'}}">
+                <option value="set" {{#unless isAdd}}selected{{/unless}}>{{localize "DHRES.Panel.presetModeSet"}}</option>
+                <option value="add" {{#if isAdd}}selected{{/if}}>{{localize "DHRES.Panel.presetModeAdd"}}</option>
+            </select>
+            <input type="number" step="1" value="{{value}}" data-change="presetValue" data-id="{{elementId}}" data-preset="{{id}}">
+            <button type="button" data-action="removePreset" data-id="{{elementId}}" data-preset="{{id}}" data-tooltip="{{localize 'DHRES.Panel.presetRemove'}}"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        {{/each}}
+        <button type="button" data-action="addPreset" data-id="{{id}}"><i class="fa-solid fa-plus"></i> {{localize "DHRES.Panel.presetAdd"}}</button>
+    </div>
+</div>
+{{else}}
+<p class="dhres-muted">{{localize "DHRES.Panel.noElements"}}</p>
+{{/each}}
+<button type="button" data-action="resetElements">{{localize "DHRES.Panel.resetElements"}}</button>
+</div>

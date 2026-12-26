@@ -1,0 +1,51 @@
+<div class="dhres">
+    {{#each actors}}
+    <div class="dhres-actor">
+        <div class="dhres-row">
+            <strong class="dhres-grow">{{name}}</strong>
+            <span>{{localize "DHRES.Circles.circle"}} {{rank}}</span>
+            {{#if canLower}}<button type="button" data-action="rank" data-id="{{id}}" data-delta="-1">−</button>{{/if}}
+            {{#if canRaise}}<button type="button" data-action="rank" data-id="{{id}}" data-delta="1">+</button>{{/if}}
+        </div>
+        {{#with zero}}
+        {{#if addDomain}}<button type="button" data-action="domain" data-id="{{actorId}}">{{localize "DHRES.Circles.addDomain"}}</button>{{/if}}
+        {{#if elements}}
+        <div class="dhres-row">
+            <label>{{localize "DHRES.Circles.element"}}</label>
+            <select name="element">{{#each elements}}<option value="{{id}}">{{name}}</option>{{/each}}</select>
+            <button type="button" data-action="element" data-id="{{actorId}}">{{localize "DHRES.Circles.takeElement"}}</button>
+        </div>
+        {{/if}}
+        {{#if cards.length}}
+        <div class="dhres-row">
+            <label>{{#if swap}}{{localize "DHRES.Circles.swapCard"}}{{else}}{{localize "DHRES.Circles.extraCard"}}{{/if}}</label>
+            <select name="card">{{#each cards}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select>
+            {{#if swap}}
+            <span>{{localize "DHRES.Circles.replace"}}</span>
+            <select name="replace">{{#each owned}}<option value="{{id}}">{{name}}</option>{{/each}}</select>
+            {{/if}}
+            <button type="button" data-action="card" data-id="{{actorId}}">{{localize "DHRES.Circles.take"}}</button>
+        </div>
+        {{/if}}
+        {{#if noCards}}<p class="dhres-muted">{{localize "DHRES.Circles.noCards"}}</p>{{/if}}
+        {{/with}}
+        {{#each circles}}
+        <div class="dhres-circle">
+            <span class="dhres-muted">{{localize "DHRES.Circles.circle"}} {{circle}}</span>
+            {{#if pending}}
+                {{#each options}}
+                <button type="button" class="dhres-circle-option" data-action="choose" data-id="{{../actorId}}" data-circle="{{../circle}}" data-option="{{option}}">
+                    <strong>{{name}}</strong><span>{{hint}}</span>
+                </button>
+                {{/each}}
+            {{else}}
+                <strong>{{chosen}}</strong>
+                {{#if canReset}}<button type="button" data-action="reset" data-id="{{actorId}}" data-circle="{{circle}}">{{localize "DHRES.Circles.reset"}}</button>{{/if}}
+            {{/if}}
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <p class="dhres-muted">{{localize "DHRES.Panel.noCharacters"}}</p>
+    {{/each}}
+</div>

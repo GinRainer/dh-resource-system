@@ -1,0 +1,40 @@
+<div class="dhres">
+    {{#if hasScene}}
+    <p class="dhres-muted">{{localize "DHRES.SceneSetup.hint"}}</p>
+    <div class="dhres-row">
+        <strong class="dhres-grow">{{sceneName}}</strong>
+        <label class="dhres-check" data-tooltip="{{localize 'DHRES.SceneSetup.showAllHint'}}">
+            <input type="checkbox" data-change="showAll" {{#if showAll}}checked{{/if}}> {{localize "DHRES.SceneSetup.showAll"}}</label>
+    </div>
+    {{#each rows}}
+    <div class="dhres-element">
+        <div class="dhres-row">
+            <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span>
+            <strong>{{name}}</strong>
+            <span class="dhres-muted dhres-grow">{{#if hasUsers}}{{users}}{{else}}{{localize "DHRES.SceneSetup.nobody"}}{{/if}}</span>
+            <span class="dhres-muted" data-tooltip="{{localize 'DHRES.SceneSetup.currentHint'}}">{{localize "DHRES.SceneSetup.current"}}: {{current}}</span>
+        </div>
+        <div class="dhres-row">
+            {{#if hasBases}}
+            <select data-change="base" data-id="{{id}}">
+                {{#each bases}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+            {{else}}
+            <span>{{baseLabel}}</span>
+            {{/if}}
+            {{#each mods}}
+            <label class="dhres-check">
+                <input type="checkbox" data-change="mod" data-id="{{elementId}}" data-preset="{{id}}" {{#if checked}}checked{{/if}}> {{label}}</label>
+            {{/each}}
+            <label class="dhres-check dhres-sum" data-tooltip="{{localize 'DHRES.SceneSetup.valueHint'}}">
+                {{localize "DHRES.SceneSetup.value"}}
+                <input type="number" min="0" step="1" value="{{value}}" data-change="value" data-id="{{id}}"></label>
+        </div>
+    </div>
+    {{else}}
+    <p class="dhres-muted">{{#if noElements}}{{localize "DHRES.Panel.noElements"}}{{else}}{{localize "DHRES.SceneSetup.empty"}}{{/if}}</p>
+    {{/each}}
+    {{else}}
+    <p class="dhres-muted">{{localize "DHRES.Fail.noScene"}}</p>
+    {{/if}}
+</div>

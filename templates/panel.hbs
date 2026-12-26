@@ -1,0 +1,157 @@
+<div class="dhres">
+    <div class="dhres-row dhres-links">
+        <span class="dhres-muted">{{localize "DHRES.Panel.settingsLinks"}}</span>
+        <button type="button" data-action="openSection" data-section="elements"><i class="fa-solid fa-fire"></i> {{localize "DHRES.Panel.elements"}}</button>
+        <button type="button" data-action="openSection" data-section="tables"><i class="fa-solid fa-dice"></i> {{localize "DHRES.Panel.tables"}}</button>
+        <button type="button" data-action="openSection" data-section="notices"><i class="fa-solid fa-bell"></i> {{localize "DHRES.Panel.notices"}}</button>
+    </div>
+    {{#if hasScene}}
+    <details class="dhres-section" open>
+        <summary>{{localize "DHRES.Panel.scene"}}: {{sceneName}}</summary>
+
+        <div class="dhres-row">
+            <label>{{localize "DHRES.Panel.background"}}</label>
+            <div class="dhres-bar">
+                <div class="dhres-bar-fill" style="width: {{background.percent}}%;"></div>
+                <span class="dhres-bar-label">{{background.value}} / {{background.cap}}</span>
+            </div>
+            <button type="button" data-action="adjustBackground" data-delta="-1">−</button>
+            <button type="button" data-action="adjustBackground" data-delta="1">+</button>
+        </div>
+
+        <div class="dhres-row">
+            <label>{{localize "DHRES.Panel.cap"}}</label>
+            <select data-change="preset">
+                {{#each presets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+            <input type="number" min="1" step="1" value="{{background.cap}}" data-change="cap">
+        </div>
+
+        <div class="dhres-row">
+            <label>{{localize "DHRES.Panel.instability"}}</label>
+            <button type="button" data-action="adjustInstability" data-delta="-1">−</button>
+            <strong class="dhres-value">{{instability}}</strong>
+            <button type="button" data-action="adjustInstability" data-delta="1">+</button>
+        </div>
+
+        <div class="dhres-row">
+            <label>{{localize "DHRES.Panel.rollTable"}}</label>
+            {{#each levels}}
+            <button type="button" data-action="rollAnomaly" data-level="{{this}}">{{this}}</button>
+            {{/each}}
+        </div>
+
+        <h4>{{localize "DHRES.Panel.resources"}}</h4>
+        <div class="dhres-row">
+            <button type="button" data-action="setupResource"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DHRES.Panel.setupResource"}}</button>
+        </div>
+        <div class="dhres-grid">
+            {{#each sceneElements}}
+            <div class="dhres-cell">
+                <span class="dhres-cell-name"><span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span> {{name}}</span>
+                <span class="dhres-stepper">
+                    <button type="button" data-action="adjustResource" data-id="{{id}}" data-delta="-1">−</button>
+                    <input type="number" min="0" step="1" value="{{resource}}" data-change="resource" data-id="{{id}}">
+                    <button type="button" data-action="adjustResource" data-id="{{id}}" data-delta="1">+</button>
+                </span>
+            </div>
+            {{/each}}
+        </div>
+        {{#unless sceneElements.length}}
+        <p class="dhres-muted">{{localize "DHRES.Panel.noElements"}}</p>
+        {{/unless}}
+        {{#each autoSources}}<p class="dhres-muted">{{text}}</p>{{/each}}
+
+        {{#if personal.length}}
+        <h4>{{localize "DHRES.Panel.personalTitle"}}</h4>
+        <p class="dhres-muted">{{localize "DHRES.Panel.personalHint"}}</p>
+        <div class="dhres-grid">
+            {{#each personal}}
+            <label class="dhres-cell">
+                <span>{{name}} ({{elementName}})</span>
+                <input type="number" min="0" step="1" value="{{value}}" data-change="personal" data-id="{{key}}">
+            </label>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        <h4>{{localize "DHRES.Panel.newScene"}}</h4>
+        <div class="dhres-row dhres-reset">
+            <label><input type="checkbox" data-reset="background" checked> {{localize "DHRES.Panel.resetBackground"}}</label>
+            <label><input type="checkbox" data-reset="instability" checked> {{localize "DHRES.Panel.resetInstability"}}</label>
+            <label><input type="checkbox" data-reset="resources" checked> {{localize "DHRES.Panel.resetResources"}}</label>
+            <label><input type="checkbox" data-reset="power" checked> {{localize "DHRES.Panel.resetPower"}}</label>
+            <button type="button" data-action="newScene">{{localize "DHRES.Panel.newScene"}}</button>
+        </div>
+    </details>
+
+    <details class="dhres-section" open>
+        <summary>{{localize "DHRES.Panel.characters"}}</summary>
+        {{#each actors}}
+        <div class="dhres-actor">
+            <div class="dhres-row">
+                <img src="{{img}}" alt="" width="32" height="32">
+                <strong class="dhres-grow">{{name}}</strong>
+                <select data-change="element" data-id="{{id}}">
+                    <option value="">{{localize "DHRES.Panel.noElement"}}</option>
+                    {{#each elementOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+                </select>
+                {{#if hasElement}}
+                <span class="dhres-muted">{{localize "DHRES.Panel.sceneResource"}}: {{sceneResource}}</span>
+                {{/if}}
+            </div>
+            <div class="dhres-row">
+                <span data-tooltip="{{localize 'DHRES.Panel.vesselHint'}}">{{localize "DHRES.Panel.vessel"}}: <strong>{{vessel.load}} / {{vessel.max}}</strong>
+                    {{#if vessel.overflow}}<span class="dhres-warn">(+{{vessel.overflow}})</span>{{/if}}
+                    {{#if vesselModifier}}<span class="dhres-muted" data-tooltip="{{localize 'DHRES.Panel.vesselModifierHint'}}">({{vesselModifier}})</span>{{/if}}</span>
+                <span data-tooltip="{{localize 'DHRES.Panel.powerHint'}}">{{localize "DHRES.Panel.power"}}: <strong>{{power.free}} / {{power.max}}</strong>
+                    {{#if powerModifier}}<span class="dhres-muted">({{powerModifier}})</span>{{/if}}</span>
+            </div>
+            <div class="dhres-row">
+                <label>{{localize "DHRES.Panel.used"}}
+                    <input type="number" min="0" step="1" value="{{used}}" data-change="used" data-id="{{id}}"></label>
+                <label>{{localize "DHRES.Panel.vesselOverride"}}
+                    <input type="number" min="0" step="1" value="{{vesselOverride}}" placeholder="{{localize 'DHRES.Panel.auto'}}" data-change="vesselOverride" data-id="{{id}}"></label>
+                <label>{{localize "DHRES.Panel.powerOverride"}}
+                    <input type="number" min="0" step="1" value="{{powerOverride}}" placeholder="{{localize 'DHRES.Panel.auto'}}" data-change="powerOverride" data-id="{{id}}"></label>
+                <label class="dhres-check">
+                    <input type="checkbox" data-change="seesAll" data-id="{{id}}" {{#if seesAll}}checked{{/if}}> {{localize "DHRES.Panel.seesAll"}}
+                    {{#if seesAllByEffect}}<span class="dhres-muted">({{localize "DHRES.Panel.byEffect"}})</span>{{/if}}</label>
+            </div>
+            <div class="dhres-row">
+                <button type="button" data-action="spend" data-id="{{id}}">{{localize "DHRES.Panel.spend"}}</button>
+                <button type="button" data-action="giveBack" data-id="{{id}}">{{localize "DHRES.Panel.giveBack"}}</button>
+                <button type="button" data-action="giveBackPower" data-id="{{id}}">{{localize "DHRES.Panel.giveBackPower"}}</button>
+            </div>
+        </div>
+        {{else}}
+        <p class="dhres-muted">{{localize "DHRES.Panel.noCharacters"}}</p>
+        {{/each}}
+    </details>
+
+    <details class="dhres-section" open>
+        <summary>{{localize "DHRES.Panel.adversaries"}}</summary>
+        <p class="dhres-muted">{{localize "DHRES.Panel.adversariesHint"}}</p>
+        {{#each adversaries}}
+        <div class="dhres-actor">
+            <div class="dhres-row">
+                <img src="{{img}}" alt="" width="32" height="32">
+                <strong class="dhres-grow">{{name}}{{#if multiple}} ×{{tokens}}{{/if}}</strong>
+                <select data-change="element" data-id="{{id}}">
+                    <option value="">{{localize "DHRES.Panel.noElement"}}</option>
+                    {{#each elementOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+                </select>
+                {{#if hasElement}}
+                <span class="dhres-muted">{{localize "DHRES.Panel.sceneResource"}}: {{sceneResource}}</span>
+                {{/if}}
+            </div>
+        </div>
+        {{else}}
+        <p class="dhres-muted">{{localize "DHRES.Panel.noAdversaries"}}</p>
+        {{/each}}
+    </details>
+    {{else}}
+    <p class="dhres-muted">{{localize "DHRES.Panel.noScene"}}</p>
+    {{/if}}
+
+</div>

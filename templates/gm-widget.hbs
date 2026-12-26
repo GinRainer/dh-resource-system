@@ -1,0 +1,51 @@
+<div>
+    {{#if visible}}
+    <section class="dhres-gmw{{#if collapsed}} is-collapsed{{/if}}">
+        <header class="dhres-gmw-head dhres-gmw-grip" data-tooltip="{{localize 'DHRES.GmWidget.drag'}}" data-tooltip-direction="UP">
+            <i class="fa-solid fa-hat-wizard"></i>
+            <span class="dhres-gmw-title">{{localize "DHRES.GmWidget.title"}}</span>
+            <span class="dhres-gmw-summary" data-tooltip="{{background.tooltip}}">{{background.value}} / {{background.cap}}</span>
+            <button type="button" class="dhres-gmw-icon" data-gmw="toggleAll" data-tooltip="{{toggleAllLabel}}"><i class="fa-solid {{#if showAll}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></button>
+            <button type="button" class="dhres-gmw-icon" data-gmw="openPanel" data-tooltip="{{localize 'DHRES.GmWidget.openPanel'}}"><i class="fa-solid fa-gear"></i></button>
+            <button type="button" class="dhres-gmw-icon" data-gmw="collapse" data-tooltip="{{collapseLabel}}"><i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></button>
+        </header>
+
+        {{#unless collapsed}}
+        <div class="dhres-gmw-body">
+            {{!-- Магический Фон: полоса, зарубки на отметках уведомлений. --}}
+            <div class="dhres-gmw-bar" data-tooltip="{{background.tooltip}}">
+                <div class="dhres-gmw-bar-fill" style="width: {{background.percent}}%;"></div>
+                {{#each background.marks}}<span class="dhres-gmw-mark{{#if reached}} is-reached{{/if}}" style="left: {{percent}}%;"></span>{{/each}}
+                <span class="dhres-gmw-bar-label">{{background.value}} / {{background.cap}}</span>
+            </div>
+
+            <div class="dhres-gmw-line">
+                <span>{{localize "DHRES.Widget.instability"}}</span>
+                <strong class="dhres-gmw-instability">{{instability}}</strong>
+            </div>
+
+            {{!-- Ресурс Элементов на сцене. Ноль у Элемента с владельцами: помеха на Броски Заклинаний. --}}
+            <h4 class="dhres-gmw-subtitle">{{localize "DHRES.GmWidget.resources"}}</h4>
+            <div class="dhres-gmw-rows">
+                {{#each rows}}
+                <div class="dhres-gmw-row{{#if empty}} is-empty{{/if}}{{#unless used}} is-unused{{/unless}}"{{#if tooltip}} data-tooltip="{{tooltip}}"{{/if}}>
+                    <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span>
+                    <span class="dhres-gmw-name">{{name}}</span>
+                    {{#if disadvantage}}<span class="dhres-gmw-tag">{{localize "DHRES.GmWidget.disadvantageTag"}}</span>{{/if}}
+                    <strong class="dhres-gmw-value">{{resource}}</strong>
+                </div>
+                {{else}}
+                <p class="dhres-gmw-none">{{#if noElements}}{{localize "DHRES.Panel.noElements"}}{{else}}{{localize "DHRES.GmWidget.none"}}{{/if}}</p>
+                {{/each}}
+            </div>
+            {{#if hiddenCount}}<p class="dhres-gmw-hidden">{{hiddenText}}</p>{{/if}}
+
+            <button type="button" class="dhres-gmw-roll{{#unless anomaly.hasTable}} is-missing{{/unless}}" data-gmw="rollAnomaly" data-tooltip="{{rollHint}}" data-tooltip-direction="UP">
+                <span class="dhres-gmw-roll-main"><i class="fa-solid fa-dice-d20"></i> {{localize "DHRES.GmWidget.roll"}}</span>
+                <span class="dhres-gmw-roll-info">{{rollInfo}}</span>
+            </button>
+        </div>
+        {{/unless}}
+    </section>
+    {{/if}}
+</div>

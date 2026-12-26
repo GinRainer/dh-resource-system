@@ -1,0 +1,12 @@
+<div class="dhres">
+<p class="dhres-muted">{{localize "DHRES.Panel.tablesHint"}}</p>
+{{#each tables}}
+<div class="dhres-row">
+    <label>{{localize "DHRES.Panel.level"}} {{level}}</label>
+    <select class="dhres-grow" data-change="table" data-id="{{level}}">
+        <option value="">{{localize "DHRES.Panel.noTable"}}</option>
+        {{#each options}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+    </select>
+</div>
+{{/each}}
+</div>
