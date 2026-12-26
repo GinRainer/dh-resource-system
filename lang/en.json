@@ -131,6 +131,14 @@
                 "name": "Disadvantage on spells without Resource",
                 "hint": "When the Resource of the character's Element is gone from the scene (0), their Spellcast Rolls are made with disadvantage. It is applied when a player clicks a card or ability that gives a spellcast roll, before the roll window opens, and a notice appears in the middle of the screen. Advantage and disadvantage cancel each other out."
             },
+            "waterFocus": {
+                "name": "Focus from Water",
+                "hint": "For every 5 Water Resource on the scene, characters using Water get +1 Focus. The bonus is calculated dynamically and updates with every Resource change."
+            },
+            "fireDamage": {
+                "name": "Damage from Fire",
+                "hint": "For every 5 Fire Resource on the scene, characters using Fire get +1 to Damage Rolls. The bonus is added to the damage roll at the moment of rolling and updates with every Resource change."
+            },
             "gmWidget": {
                 "name": "GM widget panel",
                 "hint": "A floating panel over the scene: Magic Background, Instability, Element Resource on the scene and a button that rolls the Anomaly table of the current Instability level. Drag it by the header, collapse it. Shown to the GM only (a per-user setting)."

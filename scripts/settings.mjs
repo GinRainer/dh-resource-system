@@ -91,6 +91,24 @@ export function registerSettings() {
         default: true
     });
 
+    /** За каждые 5 Ресурса Воды на сцене +1 Фокус персонажам, использующим Воду. */
+    register(SETTINGS.WATER_FOCUS, {
+        name: 'DHRES.Settings.waterFocus.name',
+        hint: 'DHRES.Settings.waterFocus.hint',
+        config: true,
+        type: Boolean,
+        default: true
+    });
+
+    /** За каждые 5 Ресурса Огня на сцене +1 к Броскам Урона персонажей, использующих Огонь (хук daggerheart.preDamageAction). */
+    register(SETTINGS.FIRE_DAMAGE, {
+        name: 'DHRES.Settings.fireDamage.name',
+        hint: 'DHRES.Settings.fireDamage.hint',
+        config: true,
+        type: Boolean,
+        default: true
+    });
+
     register(SETTINGS.OVERLOAD_STRESS, {
         name: 'DHRES.Settings.overloadStress.name',
         hint: 'DHRES.Settings.overloadStress.hint',

@@ -15,6 +15,7 @@ import { registerSceneActivationPrompt } from './apps/scene-setup.mjs';
 import { registerRollData } from './data/roll-data.mjs';
 import { registerAutoResource } from './data/auto-resource.mjs';
 import { registerSpellDisadvantage } from './data/disadvantage.mjs';
+import { registerFireDamageBonus } from './data/element-bonus.mjs';
 import { applyBoost, registerBaseSync } from './data/element-base.mjs';
 import { registerOverload } from './data/overload.mjs';
 import { registerCircles, openCircles } from './apps/circle-window.mjs';
@@ -88,6 +89,8 @@ Hooks.once('ready', async () => {
     safely('автоматика Ресурса', registerAutoResource);
     // Помеха на Броски Заклинаний, когда на сцене закончился Ресурс Элемента персонажа (хук daggerheart.preUseAction).
     if (game.system.id === 'daggerheart') safely('помеха на заклинания', registerSpellDisadvantage);
+    // Бонус к Броскам Урона от Ресурса Огня на сцене (хук daggerheart.preDamageAction).
+    if (game.system.id === 'daggerheart') safely('бонус урона от Огня', registerFireDamageBonus);
 
     // Стресс за перегрузку Сосуда при передаче Активации.
     if (game.system.id === 'daggerheart') safely('перегрузка Сосуда', registerOverload);

@@ -26,10 +26,13 @@ export const elementBonus = (resource, { per = 5 } = {}) => {
  * @param {number} [input.per] сколько Ресурса даёт +1 (по умолчанию 5)
  * @returns {{ applies: false, reason: string } | { applies: true, element: string, resource: number, bonus: number }}
  */
-export function planElementBonus({ element, required, resources = {}, per = 5 } = {}) {
+export function planElementBonus({ element, required, resources = {}, per = 5, enabled = true } = {}) {
+    if (!enabled) return { applies: false, reason: 'disabled' };
     if (!element) return { applies: false, reason: 'noElement' };
-    if (element !== required) return { applies: required ? `not${required.charAt(0).toUpperCase()}${required.slice(1)}` : 'notElement' };
+    if (element !== required) return { applies: false, reason: 'notElement' };
     const resource = Math.trunc(Number(resources?.[required]));
     if (!Number.isFinite(resource) || resource <= 0) return { applies: false, reason: 'noResource' };
-    return { applies: true, element: required, resource, bonus: elementBonus(resource, { per }) };
+    const bonus = elementBonus(resource, { per });
+    if (bonus <= 0) return { applies: false, reason: 'belowThreshold' };
+    return { applies: true, element: required, resource, bonus };
 }
