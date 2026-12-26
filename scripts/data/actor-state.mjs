@@ -2,11 +2,13 @@
  * Состояние персонажа (Элемент, потраченная Фокус, ручные значения) в флагах актёра
  * и производные показатели: Сосуд и Фокус.
  */
-import { MODULE_ID, FLAGS } from '../constants.mjs';
+import { MODULE_ID, FLAGS, SETTINGS } from '../constants.mjs';
 import { normalizeActorState, vesselMax, vesselState, powerMax, powerState } from '../logic/vessel.mjs';
+import { planElementBonus } from '../logic/element-bonus.mjs';
 import { assertGM } from './permissions.mjs';
 import { elementsCollection } from './collections.mjs';
 import { readEffectFlags } from './effects.mjs';
+import { getActorSceneState } from './personal.mjs';
 
 export function getActorState(actor) {
     const raw = actor?.getFlag(MODULE_ID, FLAGS.ACTOR_STATE);
@@ -32,6 +34,26 @@ export function getTier(actor) {
 }
 
 /**
+ * Бонус Фокуса от Воды: за каждые 5 Ресурса Воды на сцене +1 Фокус персонажам, использующим Воду.
+ * Считается динамически в момент чтения, поэтому обновляется сам при любом изменении Ресурса.
+ */
+export function waterFocusBonus(actor) {
+    try {
+        const element = getActorState(actor).element;
+        const plan = planElementBonus({
+            element,
+            required: 'water',
+            resources: getActorSceneState(canvas?.scene, actor)?.resources,
+            enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
+        });
+        return plan.applies ? plan.bonus : 0;
+    } catch (error) {
+        console.error(`${MODULE_ID} | не удалось посчитать бонус Фокуса от Воды`, error);
+        return 0;
+    }
+}
+
+/**
  * Всё про магию персонажа одним вызовом: Сосуд (показатель с модификатором эффектов и нагрузка эффектами),
  * Фокус (максимум и сколько потрачено за Сцену) и видимость Фона.
  * Свойства эффектов читаются один раз за вызов.
@@ -50,12 +72,13 @@ export function getMagic(actor) {
         modifier: effects.vesselBonus,
         manual: state.vesselOverride !== null
     };
+    const water = waterFocusBonus(actor);
     const power = {
         ...powerState({
-            max: powerMax({ vessel: vessel.max, override: state.powerOverride, modifier: effects.powerBonus }),
+            max: powerMax({ vessel: vessel.max, override: state.powerOverride, modifier: effects.powerBonus + water }),
             used: state.used
         }),
-        modifier: effects.powerBonus,
+        modifier: effects.powerBonus + water,
         manual: state.powerOverride !== null
     };
     return { element: state.element, vessel, power, seesAll: state.seesAll || effects.seesBackground };
