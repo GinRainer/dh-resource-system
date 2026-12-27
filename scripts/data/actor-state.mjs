@@ -39,13 +39,14 @@ export function getTier(actor) {
  */
 export function waterFocusBonus(actor) {
     try {
-        const element = getActorState(actor).element;
-        const plan = planElementBonus({
-            element,
-            required: 'water',
-            resources: getActorSceneState(canvas?.scene, actor)?.resources,
-            enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
-        });
+      const state = getActorState(actor);
+    const water = getActorSceneState(canvas?.scene, actor)?.resources?.water ?? 0;
+    const plan = planElementBonus({
+    element: state.element,
+    required: 'water',
+    resources: { water: water + state.used },
+    enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
+});
         return plan.applies ? plan.bonus : 0;
     } catch (error) {
         console.error(`${MODULE_ID} | не удалось посчитать бонус Фокуса от Воды`, error);
@@ -75,7 +76,7 @@ export function getMagic(actor) {
     const water = waterFocusBonus(actor);
     const power = {
         ...powerState({
-            max: powerMax({ vessel: vessel.max, override: state.powerOverride, modifier: effects.powerBonus + water }),
+            max: powerMax({ vessel: vessel.max, override: state.powerOverride, modifier: effects.powerBonus }) + water,
             used: state.used
         }),
         modifier: effects.powerBonus + water,
