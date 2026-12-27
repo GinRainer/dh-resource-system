@@ -39,12 +39,12 @@ export function getTier(actor) {
  */
 export function waterFocusBonus(actor) {
     try {
-      const state = getActorState(actor);
+    const state = getActorState(actor);
     const water = getActorSceneState(canvas?.scene, actor)?.resources?.water ?? 0;
     const plan = planElementBonus({
     element: state.element,
     required: 'water',
-    resources: { water: water + state.used },
+    resources: { water },
     enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
 });
         return plan.applies ? plan.bonus : 0;

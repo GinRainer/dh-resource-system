@@ -4,6 +4,7 @@
  */
 import { addBackground, removeBackground } from './background.mjs';
 import { detectNotices } from './notices.mjs';
+import { elementBonus } from './element-bonus.mjs';
 
 /**
  * Трата `amount` Ресурса персонажем за один раз (одна Активация умения).
@@ -15,7 +16,7 @@ import { detectNotices } from './notices.mjs';
  * @param {{ scene: object, element: string|null, power: { free: number }, extraRollMode?: string,
  *           thresholds?: { id: string, threshold: number }[], growth?: number, amount?: number }} input
  */
-export function planSpend({ scene, element, power, extraRollMode, thresholds = [], growth = 0, amount = 1 }) {
+export function planSpend({ scene, element, power, extraRollMode, thresholds = [], growth = 0, amount = 1, ripple = false}) {
     if (!element) return { ok: false, reason: 'noElement' };
     if (!(element in scene.resources)) return { ok: false, reason: 'unknownElement' };
     if (scene.resources[element] <= 0) return { ok: false, reason: 'noResource' };
@@ -28,15 +29,18 @@ export function planSpend({ scene, element, power, extraRollMode, thresholds = [
         ...scene,
         resources: { ...scene.resources, [element]: scene.resources[element] - count + grown }
     };
-    const { state, raised, anomaly } = addBackground(withResource, count, { extraRollMode });
-    const usedDelta = Math.min(count, Math.max(0, power.free));
+  
+    const covered = Math.min(count, Math.max(0, power.free));
+    const lost = elementBonus(scene.resources[element]) - elementBonus(scene.resources[element] - count + grown);
+    const burned = ripple ? Math.min(covered, Math.max(0, lost)) : 0;
+    const usedDelta = covered - burned;
     const noticed = detectNotices(scene, state, thresholds);
     return {
         ok: true,
         scene: noticed.scene,
         amount: count,
         usedDelta,
-        stressCost: count - usedDelta,
+        stressCost: count - covered,
         grown,
         raised,
         anomaly,

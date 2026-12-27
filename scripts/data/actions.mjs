@@ -89,6 +89,7 @@ async function announceInstability(level) {
 
 function planSpendFor(actor, scene, amount = 1) {
     return planSpend({
+        ripple: getActorState(actor).element === 'water' && game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS),
         amount,
         scene: getActorSceneState(scene, actor),
         element: getActorState(actor).element,
