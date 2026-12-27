@@ -34,6 +34,7 @@ export function planSpend({ scene, element, power, extraRollMode, thresholds = [
     const lost = elementBonus(scene.resources[element]) - elementBonus(scene.resources[element] - count + grown);
     const burned = ripple ? Math.min(covered, Math.max(0, lost)) : 0;
     const usedDelta = covered - burned;
+    const { state, raised, anomaly } = addBackground(withResource, count, { extraRollMode }); // эта строка
     const noticed = detectNotices(scene, state, thresholds);
     return {
         ok: true,
