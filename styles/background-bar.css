@@ -240,3 +240,41 @@
         transition: none;
     }
 }
+
+/* Отметки 50 и 75 %. */
+#dhres-background-bar .dhres-bg-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: #e8d9a8;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+#dhres-background-bar .dhres-bg-mark.is-reached {
+    opacity: 1;
+    box-shadow: 0 0 6px #e8d9a8;
+}
+
+/* Кнопки «−» и «+» видит только GM. */
+#dhres-background-bar button.dhres-bg-step {
+    display: none;
+    flex: 0 0 auto;
+    width: 20px;
+    min-width: 0;
+    height: 20px;
+    min-height: 0;
+    padding: 0;
+    line-height: 1;
+    border: 1px solid #8a7440;
+    border-radius: 50%;
+    background: #07050d;
+    color: #efe6ff;
+    cursor: pointer;
+}
+
+#dhres-background-bar.is-gm button.dhres-bg-step {
+    display: block;
+}

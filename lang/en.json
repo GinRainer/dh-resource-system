@@ -434,7 +434,12 @@
             "rollInfo": "Instability {level}: level {table} table",
             "rollInfoMany": "Instability {level}: level {table} table × {rolls}",
             "rollInfoNoTable": "Instability {level}: no level {table} table selected",
-            "rollHint": "Rolls the Anomaly table of the current Instability level (level 0 too). Tables are chosen in the \"Anomaly tables\" window."
+            "rollHint": "Rolls the Anomaly table of the current Instability level (level 0 too). Tables are chosen in the \"Anomaly tables\" window.",
+            "bgMinusHint": "Background −1",
+            "bgPlusHint": "Background +1. At the cap Instability rises and the Anomaly table is rolled.",
+            "plusHint": "Resource +1. Ctrl+click: Element presets.",
+            "presetTitle": "Presets: {element}",
+            "presetHint": "\"=\" sets the Resource, \"+\" adds to the current value."
         },
         "Boost": {
             "ice": {

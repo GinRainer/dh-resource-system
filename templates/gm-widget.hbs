@@ -13,10 +13,14 @@
         {{#unless collapsed}}
         <div class="dhres-gmw-body">
             {{!-- Магический Фон: полоса, зарубки на отметках уведомлений. --}}
+            <div class="dhres-gmw-bgrow">
+            <button type="button" class="dhres-gmw-step" data-gmw="bgMinus" data-tooltip="{{localize 'DHRES.GmWidget.bgMinusHint'}}">−</button>
             <div class="dhres-gmw-bar" data-tooltip="{{background.tooltip}}">
                 <div class="dhres-gmw-bar-fill" style="width: {{background.percent}}%;"></div>
                 {{#each background.marks}}<span class="dhres-gmw-mark{{#if reached}} is-reached{{/if}}" style="left: {{percent}}%;"></span>{{/each}}
                 <span class="dhres-gmw-bar-label">{{background.value}} / {{background.cap}}</span>
+            </div>
+            <button type="button" class="dhres-gmw-step" data-gmw="bgPlus" data-tooltip="{{localize 'DHRES.GmWidget.bgPlusHint'}}">+</button>
             </div>
 
             <div class="dhres-gmw-line">
@@ -32,7 +36,9 @@
                     <span class="dhres-chip {{#if invertText}}dhres-chip-invert{{/if}}" style="--dhres-color: {{color}};">{{#if src}}<img class="dhres-domain-icon" src="{{src}}" alt="">{{/if}}</span>
                     <span class="dhres-gmw-name">{{name}}</span>
                     {{#if disadvantage}}<span class="dhres-gmw-tag">{{localize "DHRES.GmWidget.disadvantageTag"}}</span>{{/if}}
+                    <button type="button" class="dhres-gmw-step" data-gmw="resMinus" data-id="{{id}}" data-key="{{key}}">−</button>
                     <strong class="dhres-gmw-value">{{resource}}</strong>
+                    <button type="button" class="dhres-gmw-step" data-gmw="resPlus" data-id="{{id}}" data-key="{{key}}" data-tooltip="{{localize 'DHRES.GmWidget.plusHint'}}">+</button>
                 </div>
                 {{else}}
                 <p class="dhres-gmw-none">{{#if noElements}}{{localize "DHRES.Panel.noElements"}}{{else}}{{localize "DHRES.GmWidget.none"}}{{/if}}</p>

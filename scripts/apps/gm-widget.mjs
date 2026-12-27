@@ -19,6 +19,7 @@ import { rollCurrentAnomaly } from '../data/actions.mjs';
 import { buildGmWidgetView } from '../logic/gm-widget.mjs';
 import { thresholdNotices } from '../logic/notices.mjs';
 import { openPanel } from './panel.mjs';
+import { stepBackground, stepResource, pickResourcePreset } from '../data/gm-controls.mjs';
 
 export const GM_WIDGET_ID = 'dhres-gm-widget';
 
@@ -68,10 +69,11 @@ export class GmWidget extends HandlebarsApplicationMixin(ApplicationV2) {
 
         // Личный Ресурс: отдельная строка на каждого заклинателя, чей токен стоит на сцене.
         const onScene = new Set(Array.from(scene.tokens, token => token.actor?.id));
-        for (const { actor, name, element, value } of personalCasters(scene)) {
+        for (const { key, actor, name, element, value } of personalCasters(scene)) {
             if (!this.#showAll && !onScene.has(actor.id)) continue;
             view.rows.push({
                 id: element.id,
+                key,
                 name: `${element.name}: ${name}`,
                 src: element.src,
                 color: element.color,
@@ -133,6 +135,10 @@ export class GmWidget extends HandlebarsApplicationMixin(ApplicationV2) {
         await super._onFirstRender(context, options);
         const root = this.element;
         root.addEventListener('click', event => this.#onClick(event));
+        // На macOS Ctrl+клик приходит не как click, а как contextmenu.
+        root.addEventListener('contextmenu', event => {
+            if (event.ctrlKey && event.button !== 2 && event.target.closest?.('[data-gmw="resPlus"]')) this.#onClick(event);
+        });
         root.addEventListener('pointerdown', event => this.#onGripDown(event));
         root.addEventListener('dblclick', event => this.#onGripReset(event));
         window.addEventListener('resize', () => this.#applyPosition());
@@ -151,6 +157,15 @@ export class GmWidget extends HandlebarsApplicationMixin(ApplicationV2) {
         if (!button) return;
         event.preventDefault();
         switch (button.dataset.gmw) {
+            case 'bgMinus':
+                return void stepBackground(-1);
+            case 'bgPlus':
+                return void stepBackground(1);
+            case 'resMinus':
+                return void stepResource(button.dataset.id, button.dataset.key, -1);
+            case 'resPlus':
+                if (event.ctrlKey || event.metaKey) return void pickResourcePreset(button.dataset.id, button.dataset.key);
+                return void stepResource(button.dataset.id, button.dataset.key, 1);
             case 'rollAnomaly':
                 return this.#rollAnomaly();
             case 'toggleAll':

@@ -79,7 +79,7 @@ export async function rollAnomaly({ tableLevel, rolls = 1 }) {
     return results;
 }
 
-async function announceInstability(level) {
+export async function announceInstability(level) {
     await ChatMessage.create({
         content: `<p>${game.i18n.format('DHRES.Chat.instability', { level })}</p>`,
         whisper: game.users.filter(user => user.isGM).map(user => user.id)

@@ -140,7 +140,7 @@ test('виджет GM: шаблон на месте, каждая кнопка d
     assert.ok(existsSync(new URL('templates/gm-widget.hbs', root)));
     assert.ok(widgetMjs.includes('templates/gm-widget.hbs'));
     const actions = [...widgetHbs.matchAll(/data-gmw="(\w+)"/g)].map(match => match[1]);
-    assert.deepEqual([...new Set(actions)].sort(), ['collapse', 'openPanel', 'rollAnomaly', 'toggleAll']);
+    assert.deepEqual([...new Set(actions)].sort(), ['bgMinus', 'bgPlus', 'collapse', 'openPanel', 'resMinus', 'resPlus', 'rollAnomaly', 'toggleAll']);
     for (const action of actions) assert.ok(widgetMjs.includes(`case '${action}'`), `скрипт не знает ${action}`);
 });
 

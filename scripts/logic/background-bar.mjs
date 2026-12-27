@@ -86,14 +86,18 @@ function band(edge, offset) {
 export function barMarkup() {
     return `${band('top', 0)}
     <div class="dhres-bg-row">
+        <button type="button" class="dhres-bg-step" data-step="-1">−</button>
         ${rune(6, 'dhres-bg-cap')}
         <div class="dhres-bg-track">
             <div class="dhres-bg-fill"></div>
+            <span class="dhres-bg-mark" data-at="50" style="left:50%"></span>
+            <span class="dhres-bg-mark" data-at="75" style="left:75%"></span>
             <span class="dhres-bg-text"></span>
             <span class="dhres-bg-numbers"></span>
         </div>
         <div class="dhres-bg-instability"><strong></strong></div>
         ${rune(23, 'dhres-bg-cap')}
+        <button type="button" class="dhres-bg-step" data-step="1">+</button>
     </div>
     ${band('bottom', 9)}
     <button type="button" class="dhres-bg-split"><i class="fa-solid fa-link-slash"></i></button>`;

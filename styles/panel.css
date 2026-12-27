@@ -1272,3 +1272,37 @@
     font-size: 1.35rem;
     font-variant-numeric: tabular-nums;
 }
+
+/* Кнопки GM «−» и «+» в виджете-панели. */
+.dhres-gmw-app .dhres-gmw-bgrow {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.dhres-gmw-app .dhres-gmw-bgrow .dhres-gmw-bar {
+    flex: 1 1 auto;
+}
+
+.dhres-gmw-app button.dhres-gmw-step {
+    flex: 0 0 auto;
+    width: 1.4rem;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    min-height: 0;
+    padding: 0;
+    line-height: 1;
+    border: 1px solid #8886;
+    border-radius: 4px;
+    background: #fff1;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dhres-gmw-app button.dhres-gmw-step:hover {
+    background: #7b5fb8aa;
+}
+
+.dhres-gmw-app .dhres-gmw-mark {
+    opacity: 0.6;
+}

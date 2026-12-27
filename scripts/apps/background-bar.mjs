@@ -9,6 +9,7 @@ import { MODULE_ID, SETTINGS } from '../constants.mjs';
 import { getSceneState } from '../data/scene-state.mjs';
 import { viewerSeesAll } from './notices.mjs';
 import { barMarkup, buildBarView, parseStates, DEFAULT_STATES } from '../logic/background-bar.mjs';
+import { stepBackground } from '../data/gm-controls.mjs';
 
 let node = null;
 
@@ -27,6 +28,9 @@ function ensureNode() {
     node.querySelector('.dhres-bg-split').addEventListener('click', () =>
         game.settings.set(MODULE_ID, SETTINGS.BACKGROUND_BAR_DETACHED, !setting(SETTINGS.BACKGROUND_BAR_DETACHED))
     );
+    for (const button of node.querySelectorAll('.dhres-bg-step')) {
+        button.addEventListener('click', () => stepBackground(Number(button.dataset.step)));
+    }
     node.addEventListener('pointerdown', onDragStart);
     return node;
 }
@@ -93,6 +97,10 @@ export function refreshBackgroundBar() {
     node.dataset.tone = view.tone;
     node.dataset.instability = Math.min(view.instability, 3);
     node.classList.toggle('is-stirring', view.percent > 0);
+    node.classList.toggle('is-gm', game.user.isGM);
+    for (const mark of node.querySelectorAll('.dhres-bg-mark')) {
+        mark.classList.toggle('is-reached', view.percent >= Number(mark.dataset.at));
+    }
 
     for (const band of node.querySelectorAll('.dhres-bg-runes')) {
         Array.from(band.children).forEach((el, i) => el.classList.toggle('is-lit', view.runes[i]));
