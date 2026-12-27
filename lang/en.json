@@ -256,7 +256,8 @@
             "autoNoMatch": "Resource automation: {source}. No matching effects on the scene tokens. Searching by names: {names}. On the tokens now: {seen}.",
             "autoNoEffects": "no effects",
             "personalTitle": "Personal Resource",
-            "personalHint": "For these Elements every caster has their own value. Until it is set, it equals the Neutral Scene of the Element."
+            "personalHint": "For these Elements every caster has their own value. Until it is set, it equals the Neutral Scene of the Element.",
+            "elementMechanicNameFallback": "Unique Mechanic"
         },
         "Windows": {
             "elements": "Element data",

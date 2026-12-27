@@ -571,8 +571,9 @@ test('локализация: все ключи DHRES.*, упомянутые в
     const addPrefixes = (obj, prefix = '') => {
         for (const [key, value] of Object.entries(obj)) {
             if (value && typeof value === 'object') {
-                keys.add(prefix ? `${prefix}.${key}` : key);
-                addPrefixes(value, `${prefix}${key}.`);
+                const path = prefix ? `${prefix}.${key}` : key;
+                keys.add(path);
+                addPrefixes(value, path);
             }
         }
     };

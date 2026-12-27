@@ -204,3 +204,19 @@ test('тексты: обе настройки есть на обоих язык�
     const logic = read('scripts/logic/element-bonus.mjs');
     assert.match(logic, /per = 5/);
 });
+
+test('названия механик: у каждого Элемента по умолчанию на обоих языках, у Огня и Воды ключи в defaults', () => {
+    for (const lang of ['ru', 'en']) {
+        const dict = readJson(`lang/${lang}.json`).DHRES;
+        for (const [id, entry] of Object.entries(dict.Elements)) {
+            assert.ok(entry.mechanicName?.length, `${lang}: Elements.${id}.mechanicName`);
+        }
+        assert.ok(dict.Panel.elementMechanicName && dict.Panel.elementMechanicNameHint, lang);
+    }
+    const defaults = read('scripts/defaults.mjs');
+    assert.match(defaults, /fire: \{[^}]*mechanicName: 'DHRES\.Elements\.fire\.mechanicName'/s);
+    assert.match(defaults, /water: \{[^}]*mechanicName: 'DHRES\.Elements\.water\.mechanicName'/s);
+    const editor = read('scripts/apps/elements-editor.mjs');
+    assert.ok(editor.includes('elementMechanicName') && editor.includes('mechanicName: el.displayMechanicName'));
+    assert.match(read('templates/mechanics-content.hbs'), /dhresMechanics\.mechanicName/);
+});
