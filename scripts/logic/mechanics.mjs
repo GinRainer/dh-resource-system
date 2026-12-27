@@ -60,7 +60,7 @@ export function buildMagicView(magic) {
  * Данные вкладки для Элемента персонажа (hasElement = false, если Элемента нет).
  * @param {{ id: string, name: string, src?: string, color?: string, invertText?: boolean, startValue?: number,
  *           displayDescription?: string, description?: string, displaySources?: string, sources?: string,
- *           displayMechanic?: string, mechanic?: string } | null} element
+ *           displayMechanic?: string, mechanic?: string, displayMechanicName?: string, mechanicName?: string } | null} element
  * @param {object|null} [magic] результат getMagic персонажа
  */
 export function buildMechanicsView(element, magic = null) {
@@ -77,6 +77,7 @@ export function buildMechanicsView(element, magic = null) {
         color: element.color ?? '#555555',
         invertText: Boolean(element.invertText),
         neutral: Math.max(0, int(element.startValue)),
+        mechanicName: element.displayMechanicName ?? element.mechanicName ?? '',
         description,
         sources,
         mechanic,

@@ -10,66 +10,81 @@
             "fire": {
                 "description": "Fire cannot stand still. It lives while there is something to burn and answers those unafraid to move with it: it warms, cleanses and devours with equal appetite.",
                 "sources": "From sources of flame",
+                "mechanicName": "Blaze",
                 "mechanic": "You gain Resource from sources of fire on the scene.\nFor every 5 Resource you gain +1 to Magic Damage.\nIf there are burning targets - 3.\nEvery 10 stacks of Burning on the scene in total (on any targets) give +5 Fire Resource."
             },
             "water": {
                 "description": "Water remembers the shape of everything it has touched and clings to none of them. It yields, flows around and waits, and then turns up where nothing can stop it.",
                 "sources": "Bodies of water, rain, stored water",
+                "mechanicName": "Ripple",
                 "mechanic": "You gain Resource from sources of water on the scene.\nFor every 5 Resource you gain +1 Focus."
             },
             "ice": {
                 "description": "Ice is water that has made up its mind. It does not hurry: it binds, preserves and breaks with quiet precision, and its generosity is never predictable.",
+                "mechanicName": "Chill",
                 "mechanic": "Your base Resource equals a roll of the Ice Die.\nYou can mark a Stress to roll another Ice Die and add it to the Resource."
             },
             "air": {
                 "description": "Air is everywhere, which makes it easy to overlook. It carries voice, scent and storm: a little comes free with every breath, but anything greater must first be built up.",
+                "mechanicName": "Gale",
                 "mechanic": "You always have 2 Resource per Activation.\nIf you need more, start a Countdown (+1 for each Resource needed beyond the initial 2) that advances every Activation."
             },
             "earth": {
                 "description": "Earth holds everyone and is in no hurry to answer anyone. Its strength is support: the stone underfoot, old foundations, a patience that outlasts any storm.",
+                "mechanicName": "Bedrock",
                 "mechanic": "Your base Resource equals the Environment's Tier.\nSpend a Hope to increase the Resource by 1 for each active Foundation (once per card per Scene)."
             },
             "life": {
                 "description": "Life is stubborn: it breaks through stone and reaches for any warmth. Wherever things breathe, grow and fight for another day, there is something to draw on.",
                 "sources": "People, animals, plants",
+                "mechanicName": "Harvest",
                 "mechanic": "You gain Resource from living creatures on the scene.\nWhen someone within Medium range marks Severe damage to Hit Points, spend a Hope to increase the Resource by their Tier."
             },
             "death": {
                 "description": "Death takes nothing before its time; it receives. The silence after the last breath is not empty: those who know how to listen find in it the strength of the departed.",
                 "sources": "Remains, corpses, graves",
+                "mechanicName": "Requiem",
                 "mechanic": "You gain Resource from dead creatures on the scene.\nWhen someone on the scene dies, spend a Hope to add their Tier to the Resource."
             },
             "flesh": {
                 "description": "Flesh can be studied, stitched and remade. To one who knows it, it is neither mystery nor relic but living material that obeys attentive hands.",
                 "sources": "Meat, carcasses, living and dead tissue",
+                "mechanicName": "Shaping",
                 "mechanic": "You gain Resource from biomass on the scene.\nMark a Hit Point to increase the Resource by 1 for each Flesh domain card in your loadout."
             },
             "blood": {
                 "description": "Blood is a price paid with oneself. It holds memory, kinship and pain, and the more of it is spilled, the louder it speaks.",
+                "mechanicName": "Price",
                 "mechanic": "By default your Resource equals your maximum Hit Points.\nMark a Hit Point to add your number of marked Hit Points to the Resource."
             },
             "spirit": {
                 "description": "The spirit is unseen, yet it is what keeps the body standing. Will, feeling and doubt leave traces in the world, and the sensitive can draw even from another's breaking.",
+                "mechanicName": "Echo",
                 "mechanic": "Your base Resource equals your maximum Stress.\nWhen someone within Medium range marks Severe damage to Stress, spend a Hope to increase the Resource by their Tier."
             },
             "light": {
                 "description": "Light does not argue with darkness; it simply kindles. Hope feeds it, and the worse things grow, the brighter those who have not let go of it can blaze.",
+                "mechanicName": "Glow",
                 "mechanic": "Your base Resource equals the Hope you have when the Scene starts.\nWhen the GM gains or uses Fear, you can add your current Hope to the Resource (a number of times per Scene up to your Proficiency)."
             },
             "darkness": {
                 "description": "Darkness shows nothing and forgets nothing. It keeps what has been lived through and thickens around fear, opening to those who can look without turning away.",
+                "mechanicName": "Veil",
                 "mechanic": "Your base Resource equals the modifier of your highest Experience.\nWhen the GM has more Fear than your Level, you can spend a Hope to gain 1 Resource."
             },
             "space": {
                 "description": "There is always a door between here and there, even when unseen. Every step stretches space, and a traveller who never stands still learns to fold it to their own measure.",
+                "mechanicName": "Threshold",
                 "mechanic": "By default you have 1 Resource.\nEach time you move farther than Medium range, the Resource increases by 1."
             },
             "time": {
                 "description": "Time piles up unnoticed: in every action, every tick of a countdown, every long labor. Whoever can count it may one day spend all they have saved at once.",
+                "mechanicName": "Hour",
                 "mechanic": "By default you have 1 Resource.\nEach of your Activations, each Countdown advance and each completed downtime move increases the Resource by 1."
             },
             "cosmos": {
                 "description": "The stars give no orders, but the lot is already cast. Fate is generous and mocking: it gives much and at once decides whether that will be a boon or a burden.",
+                "mechanicName": "Spread",
                 "mechanic": "Your Resource equals your Level + the Fate Die.\nIf the Fate Die result is odd, subtract it from your Spellcast Rolls; if even, add it."
             }
         },
@@ -211,6 +226,8 @@
             "elementSources": "Common Sources",
             "elementSourcesHint": "What the Resource can come from",
             "elementMechanicHint": "Special rules of this Element's Resource: what affects it",
+            "elementMechanicName": "Mechanic name",
+            "elementMechanicNameHint": "The name of the Element's unique mechanic, e.g. \"Blaze\". Empty: the header is \"Unique Mechanic\".",
             "notices": "Notices",
             "noticesHint": "Short messages in the middle of the screen when the Magic Background reaches a mark or raises Instability. The text can use {percent}, {value}, {cap} and {level}. An empty field restores the default text (shown faded). Players do not see the Background numbers by default, so better avoid them in notices for everyone.",
             "noticeDuration": "Seconds on screen",

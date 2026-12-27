@@ -345,7 +345,7 @@ test('подключение: хуки пересчёта Ресурса и пе
 });
 
 test('подключение: «Новая Сцена» и окно «Ресурс сцены» сбрасывают учёт автоматики, трата берёт рост из свойств эффектов', () => {
-    assert.match(read('scripts/data/actions.mjs'), /if \(resources\) await resetAutoApplied\(scene\)/);
+    assert.match(read('scripts/data/actions.mjs'), /if \(resources\) \{\s*\n\s*await cancelCountdowns\(scene\);\s*\n\s*await clearPersonal\(scene\);\s*\n\s*await fillPersonalBases\(scene\);\s*\n\s*await resetAutoApplied\(scene\);\s*\n\s*\}/);
     assert.ok(read('scripts/data/actions.mjs').includes('growth: getSpendGrowth(actor)'));
     assert.ok(read('scripts/apps/scene-setup.mjs').includes('resetAutoApplied(scene, rows.map(row => row.id))'));
 });

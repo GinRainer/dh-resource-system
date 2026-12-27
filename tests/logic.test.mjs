@@ -271,7 +271,7 @@ test('элементы: только включённые домены, поря
     assert.deepEqual(list.map(el => el.id), ['fire', 'water']);
     assert.deepEqual(list[0], {
         id: 'fire', name: 'Огонь', src: 'icons/fire.svg', color: '#e2680e', invertText: false,
-        startValue: 0, description: '', sources: '', mechanic: '', presets: []
+        startValue: 0, description: '', sources: '', mechanic: '', mechanicName: '', presets: []
     });
     assert.equal(list[1].invertText, true);
     assert.equal(list[1].color, '#a4a9a8');
@@ -563,13 +563,29 @@ test('локализация: в ru и en одинаковый набор клю
 });
 
 test('локализация: все ключи DHRES.*, упомянутые в скриптах и шаблонах, есть в словаре', () => {
-    const keys = new Set(flatten(readJson('lang/ru.json')));
+    // В набор входят и листья, и все родительские пути: ключ может собираться шаблонной строкой
+    // с подстановкой (DHRES.Circles.options.${option}.name), поэтому упоминаться в скриптах
+    // может и промежуточная часть пути.
+    const dict = readJson('lang/ru.json');
+    const keys = new Set(flatten(dict));
+    const addPrefixes = (obj, prefix = '') => {
+        for (const [key, value] of Object.entries(obj)) {
+            if (value && typeof value === 'object') {
+                keys.add(prefix ? `${prefix}.${key}` : key);
+                addPrefixes(value, `${prefix}${key}.`);
+            }
+        }
+    };
+    addPrefixes(dict);
     const files = [...walk(new URL('scripts', root).pathname), ...walk(new URL('templates', root).pathname)];
     const missing = [];
     for (const file of files) {
         const text = readFileSync(file, 'utf-8');
         for (const [key] of text.matchAll(/DHRES(?:\.[A-Za-z0-9_]+)+/g)) {
-            if (!keys.has(key)) missing.push(`${file.split('/').slice(-2).join('/')}: ${key}`);
+            // Ключи, собираемые шаблонной строкой с подстановкой (DHRES.Boost.fail.${reason}),
+            // обрезаются по последней подстановке: проверяется статический префикс.
+            const [staticKey] = key.split(/\.\$\{[^}]+\}$/);
+            if (!keys.has(staticKey) && !keys.has(key)) missing.push(`${file.split('/').slice(-2).join('/')}: ${key}`);
         }
     }
     assert.deepEqual(missing, []);

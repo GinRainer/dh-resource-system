@@ -47,6 +47,7 @@ export class ElementsEditor extends HandlebarsApplicationMixin(ApplicationV2) {
                 description: el.displayDescription,
                 sources: el.displaySources,
                 mechanic: el.displayMechanic,
+                mechanicName: el.displayMechanicName,
                 startValue: el.startValue ?? 0,
                 presets: el.presets.map(preset => ({
                     elementId: el.id,
@@ -70,6 +71,8 @@ export class ElementsEditor extends HandlebarsApplicationMixin(ApplicationV2) {
                     return elementsCollection.upsert({ id, sources: value });
                 case 'elementMechanic':
                     return elementsCollection.upsert({ id, mechanic: value });
+                case 'elementMechanicName':
+                    return elementsCollection.upsert({ id, mechanicName: value });
                 case 'presetName':
                 case 'presetMode':
                 case 'presetValue': {

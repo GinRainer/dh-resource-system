@@ -43,7 +43,7 @@
 
     {{#if dhresMechanics.hasMechanic}}
     <div class="dhres-card">
-        <h3 class="dhres-card-title">{{localize "DHRES.Mechanics.mechanic"}}</h3>
+        <h3 class="dhres-card-title">{{dhresMechanics.mechanicName}}</h3>
         {{#each dhresMechanics.mechanic}}<p class="dhres-mechanic-line{{#if title}} is-title{{/if}}">{{text}}</p>{{/each}}
     </div>
     {{/if}}
