@@ -77,8 +77,11 @@ export const elementsCollection = {
                 ...element,
                 // Личный Ресурс у каждого заклинателя; свои домены вне списка по умолчанию остаются общими.
                 personal: Boolean(defaults.personal),
+                // Название механики: заданное GM, иначе из локализации по умолчанию.
+                mechanicName: stored[element.id]?.mechanicName ?? '',
                 // Нейтральная Сцена по умолчанию действует, пока GM не задал своё число (в том числе 0).
                 startValue: stored[element.id]?.startValue === undefined ? (defaults.startValue ?? 0) : element.startValue,
+                displayMechanicName: element.mechanicName || fallback(defaults.mechanicName),
                 displayDescription: element.description || fallback(defaults.description),
                 displaySources: element.sources || fallback(defaults.sources),
                 displayMechanic: element.mechanic || fallback(defaults.mechanic)
@@ -114,6 +117,7 @@ export const elementsCollection = {
         if (def.description !== undefined) next.description = String(def.description);
         if (def.sources !== undefined) next.sources = String(def.sources);
         if (def.mechanic !== undefined) next.mechanic = String(def.mechanic);
+        if (def.mechanicName !== undefined) next.mechanicName = String(def.mechanicName);
         if (def.presets !== undefined) next.presets = normalizeResourcePresets(def.presets);
         all[id] = next;
         await game.settings.set(MODULE_ID, SETTINGS.ELEMENTS, all);

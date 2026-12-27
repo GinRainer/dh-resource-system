@@ -11,21 +11,21 @@
  * Ключи локализации записаны целиком, чтобы тест локализации видел каждый.
  */
 export const DEFAULT_ELEMENTS = Object.freeze({
-    fire: { names: ['огонь', 'fire'], startValue: 0, personal: false, description: 'DHRES.Elements.fire.description', sources: 'DHRES.Elements.fire.sources', mechanic: 'DHRES.Elements.fire.mechanic' },
-    water: { names: ['вода', 'water'], startValue: 0, personal: false, description: 'DHRES.Elements.water.description', sources: 'DHRES.Elements.water.sources', mechanic: 'DHRES.Elements.water.mechanic' },
-    ice: { names: ['лёд', 'хлад', 'ice', 'frost'], startValue: 0, personal: true, description: 'DHRES.Elements.ice.description', mechanic: 'DHRES.Elements.ice.mechanic' },
-    air: { names: ['воздух', 'air', 'wind'], startValue: 2, personal: true, description: 'DHRES.Elements.air.description', mechanic: 'DHRES.Elements.air.mechanic' },
-    earth: { names: ['земля', 'earth'], startValue: 0, personal: true, description: 'DHRES.Elements.earth.description', mechanic: 'DHRES.Elements.earth.mechanic' },
-    life: { names: ['жизнь', 'life'], startValue: 0, personal: false, description: 'DHRES.Elements.life.description', sources: 'DHRES.Elements.life.sources', mechanic: 'DHRES.Elements.life.mechanic' },
-    death: { names: ['смерть', 'death'], startValue: 0, personal: false, description: 'DHRES.Elements.death.description', sources: 'DHRES.Elements.death.sources', mechanic: 'DHRES.Elements.death.mechanic' },
-    flesh: { names: ['плоть', 'flesh'], startValue: 0, personal: false, description: 'DHRES.Elements.flesh.description', sources: 'DHRES.Elements.flesh.sources', mechanic: 'DHRES.Elements.flesh.mechanic' },
-    blood: { names: ['кровь', 'blood'], startValue: 0, personal: true, description: 'DHRES.Elements.blood.description', mechanic: 'DHRES.Elements.blood.mechanic' },
-    spirit: { names: ['дух', 'spirit'], startValue: 0, personal: true, description: 'DHRES.Elements.spirit.description', mechanic: 'DHRES.Elements.spirit.mechanic' },
-    light: { names: ['свет', 'light'], startValue: 0, personal: true, description: 'DHRES.Elements.light.description', mechanic: 'DHRES.Elements.light.mechanic' },
-    darkness: { names: ['тьма', 'darkness', 'shadow'], startValue: 0, personal: true, description: 'DHRES.Elements.darkness.description', mechanic: 'DHRES.Elements.darkness.mechanic' },
-    space: { names: ['пространство', 'врата', 'space', 'gates'], startValue: 1, personal: true, description: 'DHRES.Elements.space.description', mechanic: 'DHRES.Elements.space.mechanic' },
-    time: { names: ['время', 'time'], startValue: 1, personal: true, description: 'DHRES.Elements.time.description', mechanic: 'DHRES.Elements.time.mechanic' },
-    cosmos: { names: ['космос', 'судьба', 'cosmos', 'fate'], startValue: 0, personal: true, description: 'DHRES.Elements.cosmos.description', mechanic: 'DHRES.Elements.cosmos.mechanic' }
+    fire: { names: ['огонь', 'fire'], startValue: 0, personal: false, mechanicName: 'DHRES.Elements.fire.mechanicName', description: 'DHRES.Elements.fire.description', sources: 'DHRES.Elements.fire.sources', mechanic: 'DHRES.Elements.fire.mechanic' },
+    water: { names: ['вода', 'water'], startValue: 0, personal: false, mechanicName: 'DHRES.Elements.water.mechanicName', description: 'DHRES.Elements.water.description', sources: 'DHRES.Elements.water.sources', mechanic: 'DHRES.Elements.water.mechanic' },
+    ice: { names: ['лёд', 'хлад', 'ice', 'frost'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.ice.mechanicName', description: 'DHRES.Elements.ice.description', mechanic: 'DHRES.Elements.ice.mechanic' },
+    air: { names: ['воздух', 'air', 'wind'], startValue: 2, personal: true, mechanicName: 'DHRES.Elements.air.mechanicName', description: 'DHRES.Elements.air.description', mechanic: 'DHRES.Elements.air.mechanic' },
+    earth: { names: ['земля', 'earth'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.earth.mechanicName', description: 'DHRES.Elements.earth.description', mechanic: 'DHRES.Elements.earth.mechanic' },
+    life: { names: ['жизнь', 'life'], startValue: 0, personal: false, mechanicName: 'DHRES.Elements.life.mechanicName', description: 'DHRES.Elements.life.description', sources: 'DHRES.Elements.life.sources', mechanic: 'DHRES.Elements.life.mechanic' },
+    death: { names: ['смерть', 'death'], startValue: 0, personal: false, mechanicName: 'DHRES.Elements.death.mechanicName', description: 'DHRES.Elements.death.description', sources: 'DHRES.Elements.death.sources', mechanic: 'DHRES.Elements.death.mechanic' },
+    flesh: { names: ['плоть', 'flesh'], startValue: 0, personal: false, mechanicName: 'DHRES.Elements.flesh.mechanicName', description: 'DHRES.Elements.flesh.description', sources: 'DHRES.Elements.flesh.sources', mechanic: 'DHRES.Elements.flesh.mechanic' },
+    blood: { names: ['кровь', 'blood'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.blood.mechanicName', description: 'DHRES.Elements.blood.description', mechanic: 'DHRES.Elements.blood.mechanic' },
+    spirit: { names: ['дух', 'spirit'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.spirit.mechanicName', description: 'DHRES.Elements.spirit.description', mechanic: 'DHRES.Elements.spirit.mechanic' },
+    light: { names: ['свет', 'light'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.light.mechanicName', description: 'DHRES.Elements.light.description', mechanic: 'DHRES.Elements.light.mechanic' },
+    darkness: { names: ['тьма', 'darkness', 'shadow'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.darkness.mechanicName', description: 'DHRES.Elements.darkness.description', mechanic: 'DHRES.Elements.darkness.mechanic' },
+    space: { names: ['пространство', 'врата', 'space', 'gates'], startValue: 1, personal: true, mechanicName: 'DHRES.Elements.space.mechanicName', description: 'DHRES.Elements.space.description', mechanic: 'DHRES.Elements.space.mechanic' },
+    time: { names: ['время', 'time'], startValue: 1, personal: true, mechanicName: 'DHRES.Elements.time.mechanicName', description: 'DHRES.Elements.time.description', mechanic: 'DHRES.Elements.time.mechanic' },
+    cosmos: { names: ['космос', 'судьба', 'cosmos', 'fate'], startValue: 0, personal: true, mechanicName: 'DHRES.Elements.cosmos.mechanicName', description: 'DHRES.Elements.cosmos.description', mechanic: 'DHRES.Elements.cosmos.mechanic' }
 });
 
 /** Тексты уведомлений по умолчанию (ключи локализации). */

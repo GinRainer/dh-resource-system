@@ -58,6 +58,7 @@ export function buildElements(domains, enabledIds = [], stored = {}) {
                 description: typeof own?.description === 'string' ? own.description : '',
                 sources: typeof own?.sources === 'string' ? own.sources : '',
                 mechanic: typeof own?.mechanic === 'string' ? own.mechanic : '',
+                mechanicName: typeof own?.mechanicName === 'string' ? own.mechanicName : '',
                 presets: normalizeResourcePresets(own?.presets)
             };
         });
