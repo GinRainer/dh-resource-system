@@ -1,0 +1,242 @@
+/*
+ * Полоса Магического Фона: строка над трекером Страха или отдельная панель.
+ * --fill: заполнение Фона, --breath: период «дыхания» (чем полнее Фон, тем чаще), --arcane: цвет свечения.
+ */
+#dhres-background-bar {
+    --arcane: #a68cff;
+    --dim: #6d6478;
+    --fill: 0%;
+    --breath: 5.5s;
+    position: relative;
+    container-type: inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 6px;
+    padding: 3px 4px;
+    border: 1px solid #8a7440;
+    border-radius: 10px;
+    background: radial-gradient(120% 140% at 50% 50%, #221833 0%, #0c0914 75%);
+    color: #efe6ff;
+    pointer-events: all;
+    user-select: none;
+}
+
+#dhres-background-bar[data-tone="mid"] { --arcane: #dc74e0; }
+#dhres-background-bar[data-tone="high"] { --arcane: #ff6d8d; }
+
+#dhres-background-bar.is-detached {
+    position: fixed;
+    left: 50%;
+    top: 92px;
+    translate: -50% 0;
+    z-index: 61;
+    width: 25rem;
+    cursor: grab;
+}
+
+/* Вязь: две нити и руны поверх них. */
+#dhres-background-bar .dhres-bg-band {
+    position: relative;
+    height: 13px;
+    margin: 0 12px;
+}
+
+#dhres-background-bar .dhres-bg-weave,
+#dhres-background-bar .dhres-bg-weave svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#dhres-background-bar .dhres-bg-weave path {
+    fill: none;
+    stroke: var(--dim);
+    stroke-width: 0.8;
+    opacity: 0.45;
+}
+
+#dhres-background-bar .dhres-bg-weave.is-lit {
+    clip-path: inset(-4px calc(100% - var(--fill)) -4px 0);
+    transition: clip-path 0.8s ease;
+}
+
+#dhres-background-bar .dhres-bg-weave.is-lit path {
+    stroke: var(--arcane);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 2px var(--arcane));
+}
+
+#dhres-background-bar .dhres-bg-runes {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#dhres-background-bar svg.dhres-bg-rune,
+#dhres-background-bar svg.dhres-bg-cap {
+    fill: none;
+    stroke: var(--dim);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+    transition: stroke 0.6s ease, filter 0.6s ease;
+}
+
+#dhres-background-bar svg.dhres-bg-rune { width: 9px; height: 11px; flex: 0 0 auto; }
+#dhres-background-bar svg.dhres-bg-cap { width: 13px; height: 18px; flex: 0 0 auto; }
+
+#dhres-background-bar svg.is-lit {
+    stroke: color-mix(in srgb, var(--arcane) 45%, #fff);
+    animation: dhres-bg-breathe var(--breath) ease-in-out infinite;
+}
+
+/* Волна дыхания идёт по вязи, а не мигает разом. */
+#dhres-background-bar .dhres-bg-rune:nth-child(3n + 2) { animation-delay: -0.6s; }
+#dhres-background-bar .dhres-bg-rune:nth-child(3n) { animation-delay: -1.2s; }
+
+#dhres-background-bar .dhres-bg-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#dhres-background-bar .dhres-bg-track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 28px;
+    overflow: hidden;
+    border: 1px solid #8a744099;
+    border-radius: 999px;
+    background: #07050d;
+}
+
+#dhres-background-bar.is-stirring .dhres-bg-track {
+    animation: dhres-bg-aura var(--breath) ease-in-out infinite;
+}
+
+#dhres-background-bar .dhres-bg-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--fill);
+    background: linear-gradient(90deg, #1b0d45, color-mix(in srgb, var(--arcane) 75%, #2a0a3a));
+    box-shadow: 0 0 10px var(--arcane);
+    transition: width 0.8s ease;
+}
+
+#dhres-background-bar .dhres-bg-text,
+#dhres-background-bar .dhres-bg-numbers {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    text-shadow: 0 0 4px #000, 0 1px 2px #000;
+    white-space: nowrap;
+}
+
+#dhres-background-bar .dhres-bg-text {
+    left: 8px;
+    right: 8px;
+    justify-content: center;
+    font-family: var(--font-subtitle, "Cormorant Garamond", Georgia, serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+#dhres-background-bar .dhres-bg-numbers {
+    right: 10px;
+    font-size: 11px;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Печать Нестабильности. */
+#dhres-background-bar .dhres-bg-instability {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin: 0 2px;
+    border: 1px solid #8a7440;
+    rotate: 45deg;
+    background: #07050d;
+}
+
+#dhres-background-bar .dhres-bg-instability strong {
+    rotate: -45deg;
+    font-size: 13px;
+    line-height: 1;
+}
+
+#dhres-background-bar[data-instability="1"] .dhres-bg-instability { border-color: #d9a441; box-shadow: 0 0 6px #d9a441; }
+#dhres-background-bar[data-instability="2"] .dhres-bg-instability { border-color: #e0702f; box-shadow: 0 0 9px #e0702f; }
+#dhres-background-bar[data-instability="3"] .dhres-bg-instability {
+    border-color: #ff4f46;
+    background: #3a0a10;
+    box-shadow: 0 0 12px #ff4f46;
+}
+
+#dhres-background-bar button.dhres-bg-split {
+    position: absolute;
+    top: -9px;
+    right: -7px;
+    width: 20px;
+    min-width: 0;
+    height: 20px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #8a7440;
+    border-radius: 50%;
+    background: #0c0914;
+    color: #efe6ff;
+    font-size: 9px;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#dhres-background-bar:hover button.dhres-bg-split,
+#dhres-background-bar button.dhres-bg-split:focus-visible {
+    opacity: 1;
+}
+
+/* Узкий трекер (слева или справа экрана): рун вдвое меньше, цифры уходят, текст мельче. */
+@container (max-width: 330px) {
+    #dhres-background-bar .dhres-bg-rune:nth-child(even) { display: none; }
+    #dhres-background-bar .dhres-bg-numbers { display: none; }
+    #dhres-background-bar .dhres-bg-text { font-size: 12px; letter-spacing: 0; }
+}
+
+@container (max-width: 200px) {
+    #dhres-background-bar .dhres-bg-row { gap: 2px; }
+    #dhres-background-bar svg.dhres-bg-cap { display: none; }
+    #dhres-background-bar .dhres-bg-text { font-size: 10px; }
+}
+
+@keyframes dhres-bg-breathe {
+    0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 1px var(--arcane)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 4px var(--arcane)) drop-shadow(0 0 7px var(--arcane)); }
+}
+
+@keyframes dhres-bg-aura {
+    0%, 100% { box-shadow: 0 0 2px transparent; }
+    50% { box-shadow: 0 0 9px var(--arcane); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #dhres-background-bar svg.is-lit,
+    #dhres-background-bar.is-stirring .dhres-bg-track {
+        animation: none;
+    }
+
+    #dhres-background-bar .dhres-bg-fill,
+    #dhres-background-bar .dhres-bg-weave.is-lit {
+        transition: none;
+    }
+}

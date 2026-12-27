@@ -1,5 +1,5 @@
 import { MODULE_ID, SETTINGS, EXTRA_ROLL_MODES } from './constants.mjs';
-import { DEFAULT_PRESETS, DEFAULT_PRESET_ID, DEFAULT_ANOMALY_TABLES, DEFAULT_BURNING_NAMES } from './defaults.mjs';
+import { DEFAULT_PRESETS, DEFAULT_PRESET_ID, DEFAULT_ANOMALY_TABLES } from './defaults.mjs';
 import { ResourcePanel, PANEL_ID } from './apps/panel.mjs';
 import { ElementsPicker } from './apps/elements-picker.mjs';
 import { ElementsEditor, ELEMENTS_EDITOR_ID } from './apps/elements-editor.mjs';
@@ -9,7 +9,7 @@ import { CircleWindow } from './apps/circle-window.mjs';
 import { refreshWidget } from './apps/widget.mjs';
 import { refreshGmWidget } from './apps/gm-widget.mjs';
 import { refreshMechanicsTabs } from './apps/mechanics-tab.mjs';
-import { requestAutoSync } from './data/auto-resource.mjs';
+import { refreshBackgroundBar } from './apps/background-bar.mjs';
 
 /** Регистрирует настройки и кнопки окон GM в настройках модуля. */
 export function registerSettings() {
@@ -156,24 +156,36 @@ export function registerSettings() {
         default: true
     });
 
-    /** Как называется состояние Горения в Convenient Effects: даёт Ресурс Огня (каждые 10 стаков на сцене суммарно +5). */
-    register(SETTINGS.BURNING_NAMES, {
-        name: 'DHRES.Settings.burningNames.name',
-        hint: 'DHRES.Settings.burningNames.hint',
+    /** Полоса Магического Фона над трекером Страха. */
+    register(SETTINGS.BACKGROUND_BAR, {
+        name: 'DHRES.Settings.backgroundBar.name',
+        hint: 'DHRES.Settings.backgroundBar.hint',
+        scope: 'client',
         config: true,
-        type: String,
-        default: DEFAULT_BURNING_NAMES,
-        onChange: () => requestAutoSync()
+        type: Boolean,
+        default: true,
+        onChange: () => refreshBackgroundBar()
     });
 
-    /** Какой Элемент получает Ресурс от Горения: id домена; пусто значит найти автоматически. */
-    register(SETTINGS.BURNING_ELEMENT, {
-        name: 'DHRES.Settings.burningElement.name',
-        hint: 'DHRES.Settings.burningElement.hint',
+    register(SETTINGS.BACKGROUND_BAR_DETACHED, {
+        name: 'DHRES.Settings.backgroundBarDetached.name',
+        hint: 'DHRES.Settings.backgroundBarDetached.hint',
+        scope: 'client',
+        config: true,
+        type: Boolean,
+        default: false,
+        onChange: () => refreshBackgroundBar()
+    });
+
+    register(SETTINGS.BACKGROUND_BAR_POSITION, { scope: 'client', config: false, type: Object, default: {} });
+
+    register(SETTINGS.BACKGROUND_STATES, {
+        name: 'DHRES.Settings.backgroundStates.name',
+        hint: 'DHRES.Settings.backgroundStates.hint',
         config: true,
         type: String,
         default: '',
-        onChange: () => requestAutoSync()
+        onChange: () => refreshBackgroundBar()
     });
 
     /** Клиентская настройка: у каждого пользователя своя. */

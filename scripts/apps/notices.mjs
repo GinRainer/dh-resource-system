@@ -54,7 +54,7 @@ export function noticeText(id, item, values = {}) {
 }
 
 /** Видит ли пользователь весь Фон: GM или владелец персонажа с флагом «видит весь Фон». */
-function viewerSeesAll() {
+export function viewerSeesAll() {
     if (game.user.isGM) return true;
     return game.actors.some(actor => actor.type === 'character' && actor.isOwner && getMagic(actor).seesAll);
 }

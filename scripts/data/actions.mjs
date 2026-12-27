@@ -17,7 +17,6 @@ import { thresholdNotices } from '../logic/notices.mjs';
 import { announceNotices } from '../apps/notices.mjs';
 import { confirmStress } from '../apps/stress-dialog.mjs';
 import { requestGM, SOCKET_ACTIONS } from '../socket.mjs';
-import { resetAutoApplied } from './auto-resource.mjs';
 import { fillPersonalBases, cancelCountdowns } from './element-base.mjs';
 
 /** Хук, по которому перерисовываются панель и виджет: GM подтвердил действие игрока. */
@@ -223,7 +222,6 @@ export function rollCurrentAnomaly(scene = canvas.scene) {
 
 /**
  * «Новая Сцена»: сброс выбранных частей состояния и потраченной Фокуса у персонажей.
- * Если сброшен Ресурс, автоматика источников (Горение) добавляет свою долю заново поверх стартового значения.
  */
 export async function startNewScene(
     { background = true, instability = true, resources = true, power = true } = {},
@@ -237,7 +235,6 @@ export async function startNewScene(
         await cancelCountdowns(scene);
         await clearPersonal(scene);
         await fillPersonalBases(scene);
-        await resetAutoApplied(scene);
     }
     if (power) {
         for (const actor of game.actors) {

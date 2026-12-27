@@ -13,7 +13,7 @@ import { receiveNotice } from './apps/notices.mjs';
 import { registerEffectSheetToggle } from './apps/effect-sheet.mjs';
 import { registerSceneActivationPrompt } from './apps/scene-setup.mjs';
 import { registerRollData } from './data/roll-data.mjs';
-import { registerAutoResource } from './data/auto-resource.mjs';
+import { registerBackgroundBar, refreshBackgroundBar } from './apps/background-bar.mjs';
 import { registerSpellDisadvantage } from './data/disadvantage.mjs';
 import { registerFireDamageBonus } from './data/element-bonus.mjs';
 import { applyBoost, registerBaseSync } from './data/element-base.mjs';
@@ -42,6 +42,7 @@ Hooks.once('init', () => {
         foundry.applications.instances.get(PANEL_ID)?.render();
         refreshWidget();
         refreshGmWidget();
+        refreshBackgroundBar();
     }, 150);
     const hooks = [
         'updateScene',
@@ -85,8 +86,8 @@ Hooks.once('ready', async () => {
     safely('подсказки ключей эффектов', registerEffectPaths);
     registerEffectSheetToggle();
     registerSceneActivationPrompt();
-    // Ресурс Огня из стаков Горения на сцене: пересчитывает клиент активного GM.
-    safely('автоматика Ресурса', registerAutoResource);
+    // Полоса Магического Фона над трекером Страха.
+    safely('полоса Фона', registerBackgroundBar);
     // Помеха на Броски Заклинаний, когда на сцене закончился Ресурс Элемента персонажа (хук daggerheart.preUseAction).
     if (game.system.id === 'daggerheart') safely('помеха на заклинания', registerSpellDisadvantage);
     // Бонус к Броскам Урона от Ресурса Огня на сцене (хук daggerheart.preDamageAction).

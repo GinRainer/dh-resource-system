@@ -11,7 +11,7 @@
                 "description": "Fire cannot stand still. It lives while there is something to burn and answers those unafraid to move with it: it warms, cleanses and devours with equal appetite.",
                 "sources": "From sources of flame",
                 "mechanicName": "Blaze",
-                "mechanic": "You gain Resource from sources of fire on the scene.\nFor every 5 Resource you gain +1 to Magic Damage.\nIf there are burning targets - 3.\nEvery 10 stacks of Burning on the scene in total (on any targets) give +5 Fire Resource."
+                "mechanic": "You gain Resource from sources of fire on the scene.\nFor every 5 Resource you gain +1 to Magic Damage."
             },
             "water": {
                 "description": "Water remembers the shape of everything it has touched and clings to none of them. It yields, flows around and waits, and then turns up where nothing can stop it.",
@@ -134,14 +134,6 @@
                 "name": "Offer to set up Resource when a scene starts",
                 "hint": "When you activate a scene in Foundry, the \"Scene Resource\" window opens: how much Resource of each Element the scene will have. The \"New Scene\" button in the panel opens it in any case."
             },
-            "burningNames": {
-                "name": "Burning names",
-                "hint": "How to find the Burning condition on tokens: its name, status id or Convenient Effects id (like ce-…), comma-separated, case-insensitive. The Foundry id of the effect itself (16 letters and digits) will not work: every applied effect has its own. Every 10 stacks of this condition on the scene in total give +5 Fire Resource. If nothing happens, look at the \"Resource automation\" line in the GM panel: it shows which effects are on the tokens."
-            },
-            "burningElement": {
-                "name": "Element for Burning",
-                "hint": "The domain id of the Element that receives Resource from Burning. Empty: find automatically (the Element with id fire or the only Element named \"Огонь\" or \"Fire\"). Needed if your Fire domain has a different id."
-            },
             "spellDisadvantage": {
                 "name": "Disadvantage on spells without Resource",
                 "hint": "When the Resource of the character's Element is gone from the scene (0), their Spellcast Rolls are made with disadvantage. It is applied when a player clicks a card or ability that gives a spellcast roll, before the roll window opens, and a notice appears in the middle of the screen. Advantage and disadvantage cancel each other out."
@@ -173,6 +165,18 @@
             "overloadStress": {
                 "name": "Stress for Vessel overload",
                 "hint": "When a creature receives the spotlight in the combat tracker and its effects exceed the Vessel, a window to mark Stress opens."
+            },
+            "backgroundBar": {
+                "name": "Magic Background bar",
+                "hint": "Show the Background bar with the rune weave and the Instability seal."
+            },
+            "backgroundBarDetached": {
+                "name": "Background apart from Fear",
+                "hint": "Off: the Background is a row above the Fear bar. On: a separate draggable panel."
+            },
+            "backgroundStates": {
+                "name": "Background state texts",
+                "hint": "Your own set like \"0: Quiet; 50: Humming; 90: Cracking\" (percent of the cap: text). Empty: default texts."
             }
         },
         "Panel": {
@@ -251,10 +255,6 @@
             "adversaries": "Adversaries on the scene",
             "adversariesHint": "An adversary's Element counts in the \"Scene Resource\" window. It is stored on the source actor, so it is shared by all of its tokens.",
             "noAdversaries": "There are no adversary tokens on the scene.",
-            "autoSource": "Resource automation: {source}, {stacks} stacks on the scene (every {per} give {element} +{step}). Due now: +{total}.",
-            "autoNoElement": "Resource automation: {source}. No Element found to receive the Resource. Enable the Fire domain in \"Available elements\" or enter its id in the \"Element for Burning\" setting (automatically it looks for the id \"{id}\" or the only Element named \"Огонь\"/\"Fire\").",
-            "autoNoMatch": "Resource automation: {source}. No matching effects on the scene tokens. Searching by names: {names}. On the tokens now: {seen}.",
-            "autoNoEffects": "no effects",
             "personalTitle": "Personal Resource",
             "personalHint": "For these Elements every caster has their own value. Until it is set, it equals the Neutral Scene of the Element.",
             "elementMechanicNameFallback": "Unique Mechanic"
@@ -410,9 +410,6 @@
             "apply": "Apply",
             "skip": "Skip",
             "applied": "Resource of the scene \"{scene}\" is set."
-        },
-        "Auto": {
-            "burning": "Burning"
         },
         "Disadvantage": {
             "notice": "{element}: there is no Resource on the scene. The spellcast roll will be made with disadvantage.",
@@ -570,6 +567,19 @@
                     "hint": "A hidden advancement. Granted by hand for now."
                 }
             }
+        },
+        "BackgroundBar": {
+            "state": {
+                "calm": "The Background is calm",
+                "echo": "A faint echo of magic",
+                "waking": "Magic is waking",
+                "thick": "Magic is thickening",
+                "edge": "On the verge of breaking",
+                "tearing": "Reality is cracking"
+            },
+            "instability": "Instability: {level}",
+            "detach": "Detach from Fear",
+            "attach": "Attach to Fear"
         }
     }
 }

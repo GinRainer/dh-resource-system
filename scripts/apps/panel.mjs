@@ -13,7 +13,6 @@ import { openTablesWindow } from './tables-window.mjs';
 import { openNoticesSettings } from './notices-settings.mjs';
 import { openSceneSetup } from './scene-setup.mjs';
 import { sceneAdversaries } from '../data/scene-setup.mjs';
-import { describeAutoSources } from '../data/auto-resource.mjs';
 import {
     getSceneState,
     setScenePreset,
@@ -107,39 +106,10 @@ export class ResourcePanel extends HandlebarsApplicationMixin(ApplicationV2) {
                 name: el.name,
                 resource: state.resources[el.id] ?? 0
             }));
-            context.autoSources = this.#prepareAutoSources(scene);
             context.actors = this.#prepareActors(elements, scene);
             context.adversaries = this.#prepareAdversaries(elements, scene, state);
         }
         return context;
-    }
-
-    /**
-     * Строки «Автоматика Ресурса»: что видит автоматика Горения. Сообщает и о том, почему она ничего не делает
-     * (нет Элемента, нет подходящих эффектов: тогда перечислены эффекты, которые есть на токенах сцены).
-     */
-    #prepareAutoSources(scene) {
-        const i18n = game.i18n;
-        return describeAutoSources(scene).map(row => {
-            const source = i18n.localize(row.source.labelKey);
-            if (!row.elementId) return { text: i18n.format('DHRES.Panel.autoNoElement', { source, id: row.source.element }) };
-            if (!row.matched) {
-                const seen =
-                    row.seen.map(effect => (effect.ceId ? `«${effect.name}» (${effect.ceId})` : `«${effect.name}»`)).join(', ') ||
-                    i18n.localize('DHRES.Panel.autoNoEffects');
-                return { text: i18n.format('DHRES.Panel.autoNoMatch', { source, names: row.names.join(', '), seen }) };
-            }
-            return {
-                text: i18n.format('DHRES.Panel.autoSource', {
-                    source,
-                    stacks: row.stacks,
-                    per: row.source.per,
-                    step: row.source.bonus,
-                    total: row.target,
-                    element: row.elementName
-                })
-            };
-        });
     }
 
     #prepareActors(elements, scene) {

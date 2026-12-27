@@ -14,7 +14,6 @@ import { getSceneState, setSceneResources } from '../data/scene-state.mjs';
 import { sceneParticipants } from '../data/scene-setup.mjs';
 import { buildSetupRows, selectBase, toggleMod, setManual } from '../logic/scene-setup.mjs';
 import { NEUTRAL_PRESET_ID } from '../logic/resource-presets.mjs';
-import { resetAutoApplied } from '../data/auto-resource.mjs';
 
 export const SCENE_SETUP_ID = 'dhres-scene-setup';
 
@@ -152,8 +151,6 @@ export class SceneSetup extends HandlebarsApplicationMixin(ApplicationV2) {
         if (scene) {
             const { rows } = this.#buildRows(scene);
             await setSceneResources(scene, Object.fromEntries(rows.map(row => [row.id, row.value])));
-            // Ресурс заменён целиком: автоматика источников (Горение) добавляет свою долю заново поверх выбранного.
-            await resetAutoApplied(scene, rows.map(row => row.id));
             ui.notifications.info(game.i18n.format('DHRES.SceneSetup.applied', { scene: scene.name }));
         }
         return this.close();

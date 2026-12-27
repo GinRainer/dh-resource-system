@@ -49,29 +49,6 @@ export const NOTICE_AUDIENCE_KEYS = Object.freeze({
     gm: 'DHRES.Notices.audience.gm'
 });
 
-/** Названия Горения по умолчанию (через запятую): русское и английское. GM меняет их в настройках модуля. */
-export const DEFAULT_BURNING_NAMES = 'Горение, Burning';
-
-/**
- * Источники Ресурса из стаков состояний на сцене. Каждые `per` стаков состояния на всей сцене суммарно
- * (на любых токенах) дают Элементу `bonus` Ресурса. Названия состояния берутся из мировой настройки namesSetting.
- * Какой Элемент получает Ресурс: id из настройки elementSetting, иначе Элемент с id `element`, иначе единственный
- * Элемент с названием из elementLabels (без учёта регистра).
- * Следующие Элементы добавляются сюда же.
- */
-export const STACK_SOURCES = Object.freeze([
-    Object.freeze({
-        id: 'burning',
-        element: 'fire',
-        elementLabels: Object.freeze(['огонь', 'fire']),
-        per: 10,
-        bonus: 5,
-        namesSetting: 'burningNames',
-        elementSetting: 'burningElement',
-        labelKey: 'DHRES.Auto.burning'
-    })
-]);
-
 export const DEFAULT_PRESETS = Object.freeze({
     thin: { id: 'thin', order: 0, cap: 10, nameKey: 'DHRES.Presets.thin', name: '' },
     normal: { id: 'normal', order: 1, cap: 30, nameKey: 'DHRES.Presets.normal', name: '' },

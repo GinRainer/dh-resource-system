@@ -458,7 +458,7 @@ test('вкладка: источники и механика Огня по ум�
             displaySources: dict.DHRES.Elements.fire.sources, displayMechanic: dict.DHRES.Elements.fire.mechanic
         });
         assert.equal(view.sources.length, 1, lang);
-        assert.equal(view.mechanic.length, 4, lang);
+        assert.equal(view.mechanic.length, 2, lang);
         assert.equal(view.mechanic[0].title, false, lang);
     }
 });

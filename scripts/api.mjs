@@ -25,7 +25,6 @@ import { resolveResource } from './logic/resource-presets.mjs';
 import { planSpellDisadvantage } from './logic/disadvantage.mjs';
 import { refreshGmWidget } from './apps/gm-widget.mjs';
 import { showNotice, previewNotice } from './apps/notices.mjs';
-import { syncAutoResources, describeAutoSources, resetAutoApplied, debugAutoSources } from './data/auto-resource.mjs';
 
 export function buildApi() {
     return {
@@ -61,19 +60,6 @@ export function buildApi() {
             reset: () => noticesCollection.reset(),
             show: (text, options = {}) => showNotice({ text, ...options }),
             preview: id => previewNotice(id, getSceneState(canvas.scene))
-        },
-
-        /**
-         * Автоматический Ресурс из состояний на сцене (Горение даёт Ресурс Огня): describe — сколько стаков и
-         * сколько Ресурса положено, sync — пересчитать сейчас (только клиент активного GM), reset — забыть,
-         * сколько уже добавлено (после замены Ресурса целиком), и пересчитать.
-         */
-        automation: {
-            describe: (scene = canvas.scene) => describeAutoSources(scene),
-            /** Печатает в консоль, что видит автоматика: Элемент, названия, подошедшие эффекты и все эффекты на токенах сцены. */
-            debug: (scene = canvas.scene) => debugAutoSources(scene),
-            sync: (scene = canvas.scene) => syncAutoResources(scene),
-            reset: (scene = canvas.scene, elementIds = null) => resetAutoApplied(scene, elementIds)
         },
 
         /**

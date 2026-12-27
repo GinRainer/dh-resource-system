@@ -17,10 +17,6 @@ export const SETTINGS = Object.freeze({
     NOTICES: 'notices',
     /** Мировая: предлагать настроить Ресурс сцены, когда GM активирует сцену в Foundry. */
     PROMPT_ON_ACTIVATE: 'promptOnSceneActivate',
-    /** Мировая: как называется состояние Горения (названия или id статуса через запятую). */
-    BURNING_NAMES: 'burningNames',
-    /** Мировая: id домена-Элемента, который получает Ресурс от Горения (пусто: найти автоматически). */
-    BURNING_ELEMENT: 'burningElement',
     /** Мировая: бросок заклинания совершается с помехой, когда на сцене закончился Ресурс Элемента персонажа. */
     SPELL_DISADVANTAGE: 'spellDisadvantage',
     /** Мировая: за каждые 5 Ресурса Воды на сцене +1 Фокус персонажам, использующим Воду. */
@@ -37,15 +33,19 @@ export const SETTINGS = Object.freeze({
     /** Мировая: что продвигает Отсчёт накопления Воздуха. */
     AIR_COUNTDOWN: 'airCountdown',
     /** Клиентская: положение виджета-панели GM { left, top } и свёрнутость { collapsed }. */
-    GM_WIDGET_POSITION: 'gmWidgetPosition'
+    GM_WIDGET_POSITION: 'gmWidgetPosition',
+    /** Клиентские: полоса Фона (показывать, отдельно от Страха, положение). */
+    BACKGROUND_BAR: 'showBackgroundBar',
+    BACKGROUND_BAR_DETACHED: 'backgroundBarDetached',
+    BACKGROUND_BAR_POSITION: 'backgroundBarPosition',
+    /** Мировая: свои тексты состояний Фона («0: …; 50: …»). */
+    BACKGROUND_STATES: 'backgroundStates'
 });
 
 /** Ключи флагов документов. */
 export const FLAGS = Object.freeze({
     SCENE_STATE: 'sceneState',
     ACTOR_STATE: 'actorState',
-    /** Сцена: сколько Ресурса уже добавлено автоматикой источников (Горение и т.п.): { applied: { [elementId]: number } }. */
-    AUTO_STATE: 'autoState',
     /** Сцена: личный Ресурс заклинателей: { [id актёра или несвязанного токена]: { element, value } }. */
     PERSONAL: 'personalResources'
 });
@@ -77,9 +77,6 @@ export const EFFECT_KEYS = Object.freeze({
  * @dhres.resource, @dhres.resources.<Элемент>.
  */
 export const ROLL_DATA_KEY = 'dhres';
-
-/** Модуль DFreds Convenient Effects: его эффекты помечены флагами с этим id. */
-export const CE_MODULE_ID = 'dfreds-convenient-effects';
 
 /** Показатель Сосуда по умолчанию на первом Ранге; растёт на 1 за каждый новый Ранг. */
 export const VESSEL_BASE = 2;
