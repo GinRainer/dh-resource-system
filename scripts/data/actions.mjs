@@ -87,11 +87,12 @@ export async function announceInstability(level) {
 }
 
 function planSpendFor(actor, scene, amount = 1) {
+    const element = getActorState(actor).element;
     return planSpend({
-        ripple: getActorState(actor).element === 'water' && game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS),
+        ripple: element === 'water' && game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS),
         amount,
         scene: getActorSceneState(scene, actor),
-        element: getActorState(actor).element,
+        element,
         power: getPower(actor),
         growth: getSpendGrowth(actor),
         extraRollMode: extraRollMode(),

@@ -37,16 +37,15 @@ export function getTier(actor) {
  * Бонус Фокуса от Воды: за каждые 5 Ресурса Воды на сцене +1 Фокус персонажам, использующим Воду.
  * Считается динамически в момент чтения, поэтому обновляется сам при любом изменении Ресурса.
  */
-export function waterFocusBonus(actor) {
+export function waterFocusBonus(actor, state = getActorState(actor)) {
     try {
-    const state = getActorState(actor);
-    const water = getActorSceneState(canvas?.scene, actor)?.resources?.water ?? 0;
-    const plan = planElementBonus({
-    element: state.element,
-    required: 'water',
-    resources: { water },
-    enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
-});
+        const water = getActorSceneState(canvas?.scene, actor)?.resources?.water ?? 0;
+        const plan = planElementBonus({
+            element: state.element,
+            required: 'water',
+            resources: { water },
+            enabled: game.settings.get(MODULE_ID, SETTINGS.WATER_FOCUS)
+        });
         return plan.applies ? plan.bonus : 0;
     } catch (error) {
         console.error(`${MODULE_ID} | не удалось посчитать бонус Фокуса от Воды`, error);
@@ -73,7 +72,7 @@ export function getMagic(actor) {
         modifier: effects.vesselBonus,
         manual: state.vesselOverride !== null
     };
-    const water = waterFocusBonus(actor);
+    const water = waterFocusBonus(actor, state);
     const power = {
         ...powerState({
             max: powerMax({ vessel: vessel.max, override: state.powerOverride, modifier: effects.powerBonus }) + water,
