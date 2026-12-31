@@ -11,81 +11,81 @@
                 "description": "Fire cannot stand still. It lives while there is something to burn and answers those unafraid to move with it: it warms, cleanses and devours with equal appetite.",
                 "sources": "From sources of flame",
                 "mechanicName": "Blaze",
-                "mechanic": "You gain Resource from sources of fire on the scene.\nFor every 5 Resource you gain +1 to Magic Damage."
+                "mechanic": "You gain Stock from sources of fire on the scene.\nFor every 5 Stock you gain +1 to Magic Damage."
             },
             "water": {
                 "description": "Water remembers the shape of everything it has touched and clings to none of them. It yields, flows around and waits, and then turns up where nothing can stop it.",
                 "sources": "Bodies of water, rain, stored water",
                 "mechanicName": "Ripple",
-                "mechanic": "You gain Resource from sources of water on the scene.\nFor every 5 Resource you gain +1 Focus."
+                "mechanic": "You gain Stock from sources of water on the scene.\nFor every 5 Stock you gain +1 Focus."
             },
             "ice": {
                 "description": "Ice is water that has made up its mind. It does not hurry: it binds, preserves and breaks with quiet precision, and its generosity is never predictable.",
                 "mechanicName": "Chill",
-                "mechanic": "Your base Resource equals a roll of the Ice Die.\nYou can mark a Stress to roll another Ice Die and add it to the Resource."
+                "mechanic": "Your base Stock equals a roll of the Ice Die.\nYou can mark a Stress to roll another Ice Die and add it to the Stock."
             },
             "air": {
                 "description": "Air is everywhere, which makes it easy to overlook. It carries voice, scent and storm: a little comes free with every breath, but anything greater must first be built up.",
                 "mechanicName": "Gale",
-                "mechanic": "You always have 2 Resource per Activation.\nIf you need more, start a Countdown (+1 for each Resource needed beyond the initial 2) that advances every Activation."
+                "mechanic": "You always have 2 Stock per Activation.\nIf you need more, start a Countdown (+1 for each Stock needed beyond the initial 2) that advances every Activation."
             },
             "earth": {
                 "description": "Earth holds everyone and is in no hurry to answer anyone. Its strength is support: the stone underfoot, old foundations, a patience that outlasts any storm.",
                 "mechanicName": "Bedrock",
-                "mechanic": "Your base Resource equals the Environment's Tier.\nSpend a Hope to increase the Resource by 1 for each active Foundation (once per card per Scene)."
+                "mechanic": "Your base Stock equals the Environment's Tier.\nSpend a Hope to increase the Stock by 1 for each active Foundation (once per card per Scene)."
             },
             "life": {
                 "description": "Life is stubborn: it breaks through stone and reaches for any warmth. Wherever things breathe, grow and fight for another day, there is something to draw on.",
                 "sources": "People, animals, plants",
                 "mechanicName": "Harvest",
-                "mechanic": "You gain Resource from living creatures on the scene.\nWhen someone within Medium range marks Severe damage to Hit Points, spend a Hope to increase the Resource by their Tier."
+                "mechanic": "You gain Stock from living creatures on the scene.\nWhen someone within Medium range marks Severe damage to Hit Points, spend a Hope to increase the Stock by their Tier."
             },
             "death": {
                 "description": "Death takes nothing before its time; it receives. The silence after the last breath is not empty: those who know how to listen find in it the strength of the departed.",
                 "sources": "Remains, corpses, graves",
                 "mechanicName": "Requiem",
-                "mechanic": "You gain Resource from dead creatures on the scene.\nWhen someone on the scene dies, spend a Hope to add their Tier to the Resource."
+                "mechanic": "You gain Stock from dead creatures on the scene.\nWhen someone on the scene dies, spend a Hope to add their Tier to the Stock."
             },
             "flesh": {
                 "description": "Flesh can be studied, stitched and remade. To one who knows it, it is neither mystery nor relic but living material that obeys attentive hands.",
                 "sources": "Meat, carcasses, living and dead tissue",
                 "mechanicName": "Shaping",
-                "mechanic": "You gain Resource from biomass on the scene.\nMark a Hit Point to increase the Resource by 1 for each Flesh domain card in your loadout."
+                "mechanic": "You gain Stock from biomass on the scene.\nMark a Hit Point to increase the Stock by 1 for each Flesh domain card in your loadout."
             },
             "blood": {
                 "description": "Blood is a price paid with oneself. It holds memory, kinship and pain, and the more of it is spilled, the louder it speaks.",
                 "mechanicName": "Price",
-                "mechanic": "By default your Resource equals your maximum Hit Points.\nMark a Hit Point to add your number of marked Hit Points to the Resource."
+                "mechanic": "By default your Stock equals your maximum Hit Points.\nMark a Hit Point to add your number of marked Hit Points to the Stock."
             },
             "spirit": {
                 "description": "The spirit is unseen, yet it is what keeps the body standing. Will, feeling and doubt leave traces in the world, and the sensitive can draw even from another's breaking.",
                 "mechanicName": "Echo",
-                "mechanic": "Your base Resource equals your maximum Stress.\nWhen someone within Medium range marks Severe damage to Stress, spend a Hope to increase the Resource by their Tier."
+                "mechanic": "Your base Stock equals your maximum Stress.\nWhen someone within Medium range marks Severe damage to Stress, spend a Hope to increase the Stock by their Tier."
             },
             "light": {
                 "description": "Light does not argue with darkness; it simply kindles. Hope feeds it, and the worse things grow, the brighter those who have not let go of it can blaze.",
                 "mechanicName": "Glow",
-                "mechanic": "Your base Resource equals the Hope you have when the Scene starts.\nWhen the GM gains or uses Fear, you can add your current Hope to the Resource (a number of times per Scene up to your Proficiency)."
+                "mechanic": "Your base Stock equals the Hope you have when the Scene starts.\nWhen the GM gains or uses Fear, you can add your current Hope to the Stock (a number of times per Scene up to your Proficiency)."
             },
             "darkness": {
                 "description": "Darkness shows nothing and forgets nothing. It keeps what has been lived through and thickens around fear, opening to those who can look without turning away.",
                 "mechanicName": "Veil",
-                "mechanic": "Your base Resource equals the modifier of your highest Experience.\nWhen the GM has more Fear than your Level, you can spend a Hope to gain 1 Resource."
+                "mechanic": "Your base Stock equals the modifier of your highest Experience.\nWhen the GM has more Fear than your Level, you can spend a Hope to gain 1 Stock."
             },
             "space": {
                 "description": "There is always a door between here and there, even when unseen. Every step stretches space, and a traveller who never stands still learns to fold it to their own measure.",
                 "mechanicName": "Threshold",
-                "mechanic": "By default you have 1 Resource.\nEach time you move farther than Medium range, the Resource increases by 1."
+                "mechanic": "By default you have 1 Stock.\nEach time you move farther than Medium range, the Stock increases by 1."
             },
             "time": {
                 "description": "Time piles up unnoticed: in every action, every tick of a countdown, every long labor. Whoever can count it may one day spend all they have saved at once.",
                 "mechanicName": "Hour",
-                "mechanic": "By default you have 1 Resource.\nEach of your Activations, each Countdown advance and each completed downtime move increases the Resource by 1."
+                "mechanic": "By default you have 1 Stock.\nEach of your Activations, each Countdown advance and each completed downtime move increases the Stock by 1."
             },
             "cosmos": {
                 "description": "The stars give no orders, but the lot is already cast. Fate is generous and mocking: it gives much and at once decides whether that will be a boon or a burden.",
                 "mechanicName": "Spread",
-                "mechanic": "Your Resource equals your Level + the Fate Die.\nIf the Fate Die result is odd, subtract it from your Spellcast Rolls; if even, add it."
+                "mechanic": "Your Stock equals your Level + the Fate Die.\nIf the Fate Die result is odd, subtract it from your Spellcast Rolls; if even, add it."
             }
         },
         "Presets": {
@@ -104,7 +104,7 @@
             "panel": {
                 "name": "Resource panel",
                 "label": "Open panel",
-                "hint": "GM window: Magic Background, Element Resource on the scene and characters (spending and returning Resource). The other sections open with their own buttons."
+                "hint": "GM window: Magic Background, Element Stock on the scene and characters (spending and returning Stock). The other sections open with their own buttons."
             },
             "elements": {
                 "name": "Available elements",
@@ -128,27 +128,27 @@
             },
             "widget": {
                 "name": "Resource widget",
-                "hint": "A round button shaped as a magic circle with your character's Element Resource. Left click spends Resource, right click returns it to the scene, Shift+right click also returns Focus, Ctrl+left click shows the Focus and Vessel rings, middle click shows the Element description. Drag it by the outer rune ring. Shown for the selected token or your assigned character."
+                "hint": "A round button shaped as a magic circle with your character's Element Stock. Left click spends Stock, right click returns it to the scene, Shift+right click also returns Focus, Ctrl+left click shows the Focus and Vessel rings, middle click shows the Element description. Drag it by the outer rune ring. Shown for the selected token or your assigned character."
             },
             "promptOnActivate": {
-                "name": "Offer to set up Resource when a scene starts",
-                "hint": "When you activate a scene in Foundry, the \"Scene Resource\" window opens: how much Resource of each Element the scene will have. The \"New Scene\" button in the panel opens it in any case."
+                "name": "Offer to set up Stock when a scene starts",
+                "hint": "When you activate a scene in Foundry, the \"Scene Stock\" window opens: how much Stock of each Element the scene will have. The \"New Scene\" button in the panel opens it in any case."
             },
             "spellDisadvantage": {
-                "name": "Disadvantage on spells without Resource",
-                "hint": "When the Resource of the character's Element is gone from the scene (0), their Spellcast Rolls are made with disadvantage. It is applied when a player clicks a card or ability that gives a spellcast roll, before the roll window opens, and a notice appears in the middle of the screen. Advantage and disadvantage cancel each other out."
+                "name": "Disadvantage on spells without Stock",
+                "hint": "When the Stock of the character's Element is gone from the scene (0), their Spellcast Rolls are made with disadvantage. It is applied when a player clicks a card or ability that gives a spellcast roll, before the roll window opens, and a notice appears in the middle of the screen. Advantage and disadvantage cancel each other out."
             },
             "waterFocus": {
                 "name": "Focus from Water",
-                "hint": "For every 5 Water Resource on the scene, characters using Water get +1 Focus. The bonus is calculated dynamically and updates with every Resource change."
+                "hint": "For every 5 Water Stock on the scene, characters using Water get +1 Focus. The bonus is calculated dynamically and updates with every Stock change."
             },
             "fireDamage": {
                 "name": "Damage from Fire",
-                "hint": "For every 5 Fire Resource on the scene, characters using Fire get +1 to Damage Rolls. The bonus is added to the damage roll at the moment of rolling and updates with every Resource change."
+                "hint": "For every 5 Fire Stock on the scene, characters using Fire get +1 to Damage Rolls. The bonus is added to the damage roll at the moment of rolling and updates with every Stock change."
             },
             "gmWidget": {
                 "name": "GM widget panel",
-                "hint": "A floating panel over the scene: Magic Background, Instability, Element Resource on the scene and a button that rolls the Anomaly table of the current Instability level. Drag it by the header, collapse it. Shown to the GM only (a per-user setting)."
+                "hint": "A floating panel over the scene: Magic Background, Instability, Element Stock on the scene and a button that rolls the Anomaly table of the current Instability level. Drag it by the header, collapse it. Shown to the GM only (a per-user setting)."
             },
             "iceDie": {
                 "name": "Ice Die",
@@ -188,7 +188,7 @@
             "customCap": "Custom value",
             "instability": "Instability",
             "rollTable": "Roll Anomaly table of level",
-            "resources": "Element Resource on the scene",
+            "resources": "Element Stock on the scene",
             "newScene": "New Scene",
             "newSceneConfirm": "Reset the selected parts for a new Scene?",
             "resetBackground": "Background",
@@ -197,12 +197,12 @@
             "characters": "Characters",
             "noCharacters": "There are no characters in this world.",
             "noElement": "No element",
-            "sceneResource": "Scene Resource",
+            "sceneResource": "Scene Stock",
             "vessel": "Vessel",
             "used": "Focus spent",
             "vesselOverride": "Vessel (manual)",
             "auto": "auto",
-            "spend": "Spend Resource",
+            "spend": "Spend Stock",
             "giveBack": "Return to scene",
             "tables": "Anomaly tables",
             "tablesHint": "Pick world tables for the Instability levels. Only the GM rolls the level 0 table, manually.",
@@ -212,24 +212,24 @@
             "elementStart": "Neutral Scene",
             "elementMechanic": "Unique Mechanic",
             "resetElements": "Reset element data",
-            "resetElementsConfirm": "Reset the Neutral Scene values, descriptions, sources, mechanics and Resource presets of all elements? The choice of available elements will not change.",
+            "resetElementsConfirm": "Reset the Neutral Scene values, descriptions, sources, mechanics and Stock presets of all elements? The choice of available elements will not change.",
             "noElements": "No elements available. Tick domains with the \"Available elements…\" button in the Elements section or in the module settings.",
             "pickElements": "Available elements…",
-            "elementsHint": "Name, icon and color come from the domain. Here you set the Neutral Scene value, the description, the sources, the unique mechanic and the Resource presets.",
-            "vesselHint": "Taken by effects / Vessel rating (with effect modifiers). Spending Resource does not change the Vessel. If there are more effects than the Vessel can bear, marking Stress is required to take an Action.",
+            "elementsHint": "Name, icon and color come from the domain. Here you set the Neutral Scene value, the description, the sources, the unique mechanic and the Stock presets.",
+            "vesselHint": "Taken by effects / Vessel rating (with effect modifiers). Spending Stock does not change the Vessel. If there are more effects than the Vessel can bear, marking Stress is required to take an Action.",
             "power": "Focus",
-            "powerHint": "How much Resource can still be spent this Scene / maximum. Equals the Vessel rating plus effect modifiers by default.",
+            "powerHint": "How much Stock can still be spent this Scene / maximum. Equals the Vessel rating plus effect modifiers by default.",
             "powerOverride": "Focus (manual)",
             "seesAll": "Sees the whole Background",
             "byEffect": "from an effect",
             "resetPower": "Focus spent",
             "giveBackPower": "Return to scene and Focus",
-            "elementStartHint": "How much Resource of this Element is on the scene by default. It starts from this value on a New Scene.",
+            "elementStartHint": "How much Stock of this Element is on the scene by default. It starts from this value on a New Scene.",
             "elementDescription": "Element description",
             "elementDescriptionHint": "A flavorful explanation of what this Element is",
             "elementSources": "Common Sources",
-            "elementSourcesHint": "What the Resource can come from",
-            "elementMechanicHint": "Special rules of this Element's Resource: what affects it",
+            "elementSourcesHint": "What the Stock can come from",
+            "elementMechanicHint": "Special rules of this Element's Stock: what affects it",
             "elementMechanicName": "Mechanic name",
             "elementMechanicNameHint": "The name of the Element's unique mechanic, e.g. \"Blaze\". Empty: the header is \"Unique Mechanic\".",
             "notices": "Notices",
@@ -242,20 +242,20 @@
             "noticesResetConfirm": "Return all notices to their default settings and texts?",
             "vesselModifierHint": "Vessel rating modifier from effects",
             "settingsLinks": "Settings:",
-            "presetsTitle": "Resource presets",
-            "presetsHint": "For the \"Scene Resource\" window. \"Neutral Scene\" (the field above) is always there. \"Set\" replaces it with the preset value (for example \"Desert\": 0), \"Add\" adds to the Resource (for example \"Near a body of water\": +5); several bonuses can be switched on.",
+            "presetsTitle": "Stock presets",
+            "presetsHint": "For the \"Scene Stock\" window. \"Neutral Scene\" (the field above) is always there. \"Set\" replaces it with the preset value (for example \"Desert\": 0), \"Add\" adds to the Stock (for example \"Near a body of water\": +5); several bonuses can be switched on.",
             "presetNew": "New preset",
             "presetNamePlaceholder": "Name, for example \"Near a body of water\"",
             "presetModeSet": "Set",
             "presetModeAdd": "Add",
-            "presetModeHint": "Set: the Resource equals the value instead of Neutral Scene. Add: the value is added to the Resource.",
+            "presetModeHint": "Set: the Stock equals the value instead of Neutral Scene. Add: the value is added to the Stock.",
             "presetAdd": "Add preset",
             "presetRemove": "Delete preset",
-            "setupResource": "Set up scene Resource…",
+            "setupResource": "Set up scene Stock…",
             "adversaries": "Adversaries on the scene",
-            "adversariesHint": "An adversary's Element counts in the \"Scene Resource\" window. It is stored on the source actor, so it is shared by all of its tokens.",
+            "adversariesHint": "An adversary's Element counts in the \"Scene Stock\" window. It is stored on the source actor, so it is shared by all of its tokens.",
             "noAdversaries": "There are no adversary tokens on the scene.",
-            "personalTitle": "Personal Resource",
+            "personalTitle": "Personal Stock",
             "personalHint": "For these Elements every caster has their own value. Until it is set, it equals the Neutral Scene of the Element.",
             "elementMechanicNameFallback": "Unique Mechanic"
         },
@@ -263,18 +263,18 @@
             "elements": "Element data",
             "tables": "Anomaly tables",
             "notices": "Background notices",
-            "sceneSetup": "Scene Resource"
+            "sceneSetup": "Scene Stock"
         },
         "Fail": {
             "noScene": "There is no active scene.",
             "noElement": "{name} has no Element set.",
             "unknownElement": "{name}'s Element is not in the element list.",
-            "noResource": "There is no Resource of this element on the scene: the ability cannot be used.",
+            "noResource": "There is no Stock of this element on the scene: the ability cannot be used.",
             "stateChanged": "The scene changed while you were confirming. Please try again.",
             "forbidden": "You are not allowed to act for {name}.",
             "noResponse": "The GM did not respond. Check that the GM has this world open with the page refreshed, and that the Foundry server was restarted after installing the module (the module socket is declared in module.json).",
             "gmError": "The GM could not carry out the action. See the GM browser console for details.",
-            "notEnough": "There is not that much Resource on the scene."
+            "notEnough": "There is not that much Stock on the scene."
         },
         "Anomaly": {
             "noTable": "No Anomaly table is selected for level {level}.",
@@ -304,10 +304,10 @@
         },
         "Stress": {
             "title": "Mark Stress",
-            "intro": "{name}'s Focus is used up. To spend the Resource, mark Stress: {cost}.",
+            "intro": "{name}'s Focus is used up. To spend the Stock, mark Stress: {cost}.",
             "current": "Stress: {value} / {max}, will become {next} / {max}.",
             "overflow": "Stress will exceed its maximum: 1 HP will be marked by the system rules.",
-            "mark": "Mark Stress and spend the Resource",
+            "mark": "Mark Stress and spend the Stock",
             "cancel": "Cancel"
         },
         "Picker": {
@@ -328,19 +328,19 @@
             },
             "seesBackground": {
                 "label": "Player sees the whole Background",
-                "hint": "Change type \"Add\", a value above 0: the widget shows the Background, Instability and the Resource of all Elements."
+                "hint": "Change type \"Add\", a value above 0: the widget shows the Background, Instability and the Stock of all Elements."
             },
             "vesselBonus": {
                 "label": "Vessel: rating modifier",
                 "hint": "Raises or lowers the Vessel rating while the effect is active. Change type \"Add\", the value can be negative. Focus equals the Vessel by default, so it changes too."
             },
             "spendGrowth": {
-                "label": "Resource growth on spending",
-                "hint": "Every time the character spends Resource, the scene Resource of their Element grows by this number (after the spend). Change type \"Add\". Set the condition (\"only at Resource 10 or more\") with the effect condition \"Data compare\": key dhres.resource, \"greater or equal\", value 10. The Background grows from spending only, not from the growth."
+                "label": "Stock growth on spending",
+                "hint": "Every time the character spends Stock, the scene Stock of their Element grows by this number (after the spend). Change type \"Add\". Set the condition (\"only at Stock 10 or more\") with the effect condition \"Data compare\": key dhres.resource, \"greater or equal\", value 10. The Background grows from spending only, not from the growth."
             },
             "rollResource": {
-                "label": "Formula: scene Resource of the character Element",
-                "hint": "How much Resource the character Element has on the scene now. For an Element by id: @dhres.resources.fire. In effects with a roll condition it is calculated at the moment of the roll."
+                "label": "Formula: scene Stock of the character Element",
+                "hint": "How much Stock the character Element has on the scene now. For an Element by id: @dhres.resources.fire. In effects with a roll condition it is calculated at the moment of the roll."
             },
             "rollCards": {
                 "label": "Formula: Domain Investment",
@@ -356,7 +356,7 @@
             }
         },
         "Widget": {
-            "hint": "Left click: spend Resource. Right click: return to the scene. Shift+right click: return to the scene and Focus. Ctrl+left click: show or hide the Focus and Vessel rings. Middle click: Element description.",
+            "hint": "Left click: spend Stock. Right click: return to the scene. Shift+right click: return to the scene and Focus. Ctrl+left click: show or hide the Focus and Vessel rings. Middle click: Element description.",
             "powerShort": "Focus",
             "vesselShort": "Vessel",
             "powerRing": "Focus: {free} of {max} left.",
@@ -364,11 +364,11 @@
             "vesselOverflow": "Overload +{over}: marking Stress is required to take an Action.",
             "backgroundRing": "Magic Background: {value} of {cap}. Instability: {level}.",
             "power": "Focus",
-            "powerHint": "How much Resource can still be spent without Stress / maximum.",
+            "powerHint": "How much Stock can still be spent without Stress / maximum.",
             "background": "Background",
             "instability": "Instability",
             "drag": "Drag by the rune ring. Double click: back to the center of the screen.",
-            "noneOnScene": "There is no Resource on the scene",
+            "noneOnScene": "There is no Stock on the scene",
             "noDescription": "This Element has no description yet.",
             "take": "Take {amount}",
             "takeStress": "Stress +{stress}"
@@ -384,7 +384,7 @@
             "sources": "Common Sources",
             "mechanic": "Unique Mechanic",
             "neutral": "Neutral Scene",
-            "neutralHint": "How much Resource of this Element is on the scene by default.",
+            "neutralHint": "How much Stock of this Element is on the scene by default.",
             "vessel": "Vessel",
             "power": "Focus",
             "overflow": "overload",
@@ -396,31 +396,31 @@
             "vesselLoadHint": "Adds the change flags.dh-resource-system.vesselLoad to the effect, type \"Add\", value 1. If the effect has stacks, the value is multiplied by their number. You can change the number in the changes list: the checkbox stays on. Unticking removes this change."
         },
         "SceneSetup": {
-            "hint": "How much Resource of each Element this Scene will have. Shown are the Elements of the players and adversaries whose tokens are on the scene. Pick a base, switch on the bonuses and adjust the total by hand if needed.",
+            "hint": "How much Stock of each Element this Scene will have. Shown are the Elements of the players and adversaries whose tokens are on the scene. Pick a base, switch on the bonuses and adjust the total by hand if needed.",
             "showAll": "Show all Elements",
             "showAllHint": "Add the Elements nobody on the scene has",
             "nobody": "nobody on the scene",
             "current": "Now",
-            "currentHint": "How much Resource of this Element is on the scene right now. \"Apply\" replaces it with the total on the right.",
+            "currentHint": "How much Stock of this Element is on the scene right now. \"Apply\" replaces it with the total on the right.",
             "neutral": "Neutral Scene",
             "unnamed": "Untitled",
             "value": "Total",
-            "valueHint": "How much Resource the scene will have: the base plus the switched-on bonuses. You can adjust the number by hand.",
+            "valueHint": "How much Stock the scene will have: the base plus the switched-on bonuses. You can adjust the number by hand.",
             "empty": "No players or adversaries with a chosen Element are on the scene. Pick an Element for the adversaries in the Resource panel or press \"Show all Elements\".",
             "apply": "Apply",
             "skip": "Skip",
-            "applied": "Resource of the scene \"{scene}\" is set."
+            "applied": "Stock of the scene \"{scene}\" is set."
         },
         "Disadvantage": {
-            "notice": "{element}: there is no Resource on the scene. The spellcast roll will be made with disadvantage.",
-            "noticeCancels": "{element}: there is no Resource on the scene. Disadvantage cancels advantage: the spellcast roll will be a normal one."
+            "notice": "{element}: there is no Stock on the scene. The spellcast roll will be made with disadvantage.",
+            "noticeCancels": "{element}: there is no Stock on the scene. Disadvantage cancels advantage: the spellcast roll will be a normal one."
         },
         "GmWidget": {
             "title": "Magic Background",
             "backgroundHint": "Magic Background: {value} of {cap} ({percent}%). The ticks show the notice marks.",
-            "resources": "Resource on the scene",
+            "resources": "Stock on the scene",
             "usersHint": "On the scene: {users}.",
-            "emptyHint": "There is no Resource of this Element on the scene: its owners make Spellcast Rolls with disadvantage.",
+            "emptyHint": "There is no Stock of this Element on the scene: its owners make Spellcast Rolls with disadvantage.",
             "disadvantageTag": "disadv.",
             "none": "No player or adversary Elements are on the scene. The eye at the top shows all Elements.",
             "hiddenMore": "Hidden Elements: {count}",
@@ -437,9 +437,9 @@
             "rollHint": "Rolls the Anomaly table of the current Instability level (level 0 too). Tables are chosen in the \"Anomaly tables\" window.",
             "bgMinusHint": "Background −1",
             "bgPlusHint": "Background +1. At the cap Instability rises and the Anomaly table is rolled.",
-            "plusHint": "Resource +1. Ctrl+click: Element presets.",
+            "plusHint": "Stock +1. Ctrl+click: Element presets.",
             "presetTitle": "Presets: {element}",
-            "presetHint": "\"=\" sets the Resource, \"+\" adds to the current value."
+            "presetHint": "\"=\" sets the Stock, \"+\" adds to the current value."
         },
         "Boost": {
             "ice": {
@@ -476,7 +476,7 @@
             },
             "darkness": {
                 "label": "Hope → Darkness",
-                "hint": "Fear above your Level: spend a Hope, +1 Resource."
+                "hint": "Fear above your Level: spend a Hope, +1 Stock."
             },
             "space": {
                 "label": "+1 Move",
@@ -486,13 +486,13 @@
                 "label": "+1 Time",
                 "hint": "Activation, Countdown advance or downtime move."
             },
-            "baseRoll": "Base Resource for the Scene",
-            "extraRoll": "Extra Resource",
-            "chat": "{element}: +{gain} Resource.",
-            "rebase": "Recalculate base Resource (GM only)",
+            "baseRoll": "Base Stock for the Scene",
+            "extraRoll": "Extra Stock",
+            "chat": "{element}: +{gain} Stock.",
+            "rebase": "Recalculate base Stock (GM only)",
             "ask": {
                 "tier": "Target's Tier",
-                "amount": "Resource to accumulate"
+                "amount": "Stock to accumulate"
             },
             "fail": {
                 "noHope": "No Hope left.",
@@ -506,10 +506,10 @@
                 "busy": "Already accumulating."
             },
             "air": {
-                "label": "Accumulate Resource",
-                "hint": "Enter the Resource you need: a Countdown of that length starts."
+                "label": "Accumulate Stock",
+                "hint": "Enter the Stock you need: a Countdown of that length starts."
             },
-            "countdownName": "{name}: accumulating Resource ({amount})",
+            "countdownName": "{name}: accumulating Stock ({amount})",
             "countdownDone": "{name} — complete."
         },
         "Overload": {
@@ -541,7 +541,7 @@
             "options": {
                 "domain": {
                     "name": "Elemental domain",
-                    "hint": "Your class gains an elemental domain and Resource."
+                    "hint": "Your class gains an elemental domain and Stock."
                 },
                 "card": {
                     "name": "Extra card",
