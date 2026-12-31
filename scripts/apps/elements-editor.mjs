@@ -61,29 +61,34 @@ export class ElementsEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     _onRender() {
-        bindChangeFields(this, async (field, { change, id, value }) => {
-            switch (change) {
-                case 'elementStart':
-                    return elementsCollection.upsert({ id, startValue: Math.max(0, toInt(value)) });
-                case 'elementDescription':
-                    return elementsCollection.upsert({ id, description: value });
-                case 'elementSources':
-                    return elementsCollection.upsert({ id, sources: value });
-                case 'elementMechanic':
-                    return elementsCollection.upsert({ id, mechanic: value });
-                case 'elementMechanicName':
-                    return elementsCollection.upsert({ id, mechanicName: value });
-                case 'presetName':
-                case 'presetMode':
-                case 'presetValue': {
-                    const element = elementsCollection.get(id);
-                    if (!element) return;
-                    const patch =
-                        change === 'presetName' ? { name: value } : change === 'presetMode' ? { mode: value } : { value: toInt(value) };
-                    return elementsCollection.upsert({ id, presets: updatePreset(element.presets, field.dataset.preset, patch) });
+        bindChangeFields(
+            this,
+            async (field, { change, id, value }) => {
+                switch (change) {
+                    case 'elementStart':
+                        return elementsCollection.upsert({ id, startValue: Math.max(0, toInt(value)) });
+                    case 'elementDescription':
+                        return elementsCollection.upsert({ id, description: value });
+                    case 'elementSources':
+                        return elementsCollection.upsert({ id, sources: value });
+                    case 'elementMechanic':
+                        return elementsCollection.upsert({ id, mechanic: value });
+                    case 'elementMechanicName':
+                        return elementsCollection.upsert({ id, mechanicName: value });
+                    case 'presetName':
+                    case 'presetMode':
+                    case 'presetValue': {
+                        const element = elementsCollection.get(id);
+                        if (!element) return;
+                        const patch =
+                            change === 'presetName' ? { name: value } : change === 'presetMode' ? { mode: value } : { value: toInt(value) };
+                        return elementsCollection.upsert({ id, presets: updatePreset(element.presets, field.dataset.preset, patch) });
+                    }
                 }
-            }
-        });
+            },
+            // Тексты не перерисовывают окно: правка одного поля не должна сбрасывать остальные.
+            ['elementDescription', 'elementSources', 'elementMechanic', 'elementMechanicName']
+        );
     }
 
     static onPickElements() {

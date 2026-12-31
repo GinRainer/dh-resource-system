@@ -12,13 +12,17 @@ export function openGMWindow(id, WindowClass) {
     return existing ? existing.render({ force: true }) : new WindowClass().render({ force: true });
 }
 
-/** Привязывает к каждому полю с data-change обработчик onChange(field, { change, id, value }) и перерисовывает окно. */
-export function bindChangeFields(app, onChange) {
+/**
+ * Привязывает к каждому полю с data-change обработчик onChange(field, { change, id, value }) и перерисовывает окно.
+ * В quiet перечисляются изменения (например, «elementDescription»), которые не перерисовывают окно:
+ * введённый текст уже виден в поле, а полная перерисовка сбрасывает правки других полей.
+ */
+export function bindChangeFields(app, onChange, quiet = []) {
     for (const field of app.element.querySelectorAll('[data-change]')) {
         field.addEventListener('change', async () => {
             const { change, id } = field.dataset;
             await onChange(field, { change, id, value: field.value });
-            app.render();
+            if (!quiet.includes(change)) app.render();
         });
     }
 }
