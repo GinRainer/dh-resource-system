@@ -10,7 +10,7 @@ import { buildElements, normalizeEnabled, defaultElementKey } from '../logic/ele
 import { normalizeNotices } from '../logic/notices.mjs';
 import { normalizeResourcePresets } from '../logic/resource-presets.mjs';
 import { assertGM } from './permissions.mjs';
-import { listDomains } from './domains.mjs';
+import { listDomains, listDomainIds } from './domains.mjs';
 
 const ID_PATTERN = /^[a-z0-9_-]+$/;
 
@@ -89,7 +89,11 @@ export const elementsCollection = {
         });
     },
 
-    ids: () => elementsCollection.list().map(element => element.id),
+    /** Только id включённых Элементов: без копирования настроек и локализации (часто зовётся при чтении актёров). */
+    ids() {
+        const enabled = new Set(enabledIds());
+        return listDomainIds().filter(id => enabled.has(id));
+    },
 
     get: id => elementsCollection.list().find(element => element.id === id) ?? null,
 

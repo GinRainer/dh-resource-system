@@ -88,7 +88,13 @@ export function getMagic(actor) {
 export const getSpendGrowth = actor => Math.max(0, readEffectFlags(actor).spendGrowth);
 
 /** Сосуд персонажа: показатель, нагрузка эффектами, свободное место, перегрузка. */
-export const getVessel = actor => ({ element: getActorState(actor).element, ...getMagic(actor).vessel });
+export const getVessel = actor => {
+    const magic = getMagic(actor);
+    return { element: magic.element, ...magic.vessel };
+};
 
 /** Фокус персонажа: максимум, потрачено, осталось, модификатор от эффектов. */
-export const getPower = actor => ({ element: getActorState(actor).element, ...getMagic(actor).power });
+export const getPower = actor => {
+    const magic = getMagic(actor);
+    return { element: magic.element, ...magic.power };
+};

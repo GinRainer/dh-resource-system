@@ -57,9 +57,10 @@ export class GmWidget extends HandlebarsApplicationMixin(ApplicationV2) {
         if (!scene) return hidden;
 
         const i18n = game.i18n;
+        const elements = elementsCollection.list();
         const view = buildGmWidgetView({
             state: getSceneState(scene),
-            elements: elementsCollection.list().filter(element => !element.personal),
+            elements: elements.filter(element => !element.personal),
             participants: sceneParticipants(scene),
             showAll: this.#showAll,
             marks: thresholdNotices(noticesCollection.get()).map(notice => notice.threshold),
@@ -84,7 +85,7 @@ export class GmWidget extends HandlebarsApplicationMixin(ApplicationV2) {
                 usersText: name
             });
         }
-        view.noElements = elementsCollection.list().length === 0;
+        view.noElements = elements.length === 0;
         view.hasRows = view.rows.length > 0;
 
         const { anomaly } = view;
